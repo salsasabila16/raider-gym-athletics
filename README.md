@@ -1,129 +1,205 @@
 # RAIDER Gym — Website UMKM Gym
 
-Website profil dan promosi untuk **RAIDER Gym**, sebuah UMKM gym lokal. Situs ini
-memperkenalkan tempat latihan, fasilitas, pilihan membership, lokasi, serta
-menjadi jalur kontak bagi calon member.
+Website profil dan promosi digital untuk **RAIDER Gym**, sebuah usaha gym lokal. Dibangun untuk memperkenalkan identitas bisnis, fasilitas latihan, pilihan membership, lokasi, serta menyediakan akses komunikasi bagi calon member.
 
-Dibangun sebagai *single page application* (SPA) dengan React + Vite, styling
-memakai Tailwind CSS v4, dan animasi memakai Framer Motion.
+Dikembangkan menggunakan React 19, Vite 8, Tailwind CSS v4, dan Framer Motion dengan pendekatan *Single Page Application* (SPA).
 
-## Fitur
+---
 
-- **Beranda** — hero dengan video tur gym, statistik singkat, keunggulan,
-  paket membership, testimoni, FAQ, dan ajakan bergabung.
-- **Facilities** — daftar area & peralatan latihan, fasilitas pendukung, dan
-  galeri foto.
-- **Peta** — peta Google Maps yang di-*embed*, petunjuk arah, dan tips
-  kunjungan pertama.
-- **Contact** — formulir kontak (membuka WhatsApp/email), jam operasional, dan
-  kanal komunikasi lain.
-- **Tentang Kami** — cerita gym, nilai yang dipegang, visi, misi, dan tujuan.
-- **Halaman 404** — tampilan ramah untuk URL yang tidak dikenal.
-- Navigasi responsif (desktop + menu mobile), animasi *reveal* saat scroll,
-  *scroll to top* otomatis saat pindah halaman, dan judul dokumen per halaman.
+## Gambaran Proyek
 
-## Teknologi
+RAIDER Gym merupakan website yang dirancang untuk membantu bisnis gym lokal membangun kehadiran digital yang profesional. Website ini menyajikan informasi bisnis secara terstruktur dengan tampilan modern, responsif, dan interaktif.
 
-| Kebutuhan      | Pustaka                     |
-| -------------- | --------------------------- |
-| Framework UI   | React 19                    |
-| Build tool     | Vite 8                      |
-| Styling        | Tailwind CSS v4 (`@theme`)  |
-| Routing        | React Router v7             |
-| Animasi        | Framer Motion               |
-| Ikon           | lucide-react                |
-| Linting        | ESLint (flat config)        |
+Fokus pengembangan meliputi pengalaman pengguna, konsistensi desain, penggunaan komponen yang dapat digunakan kembali, serta struktur kode yang mudah dipelihara.
 
-## Menjalankan Proyek
+## Fitur Utama
 
-Prasyarat: **Node.js 20+** dan npm.
+- **Beranda** — Hero section dengan video tur gym, statistik bisnis, keunggulan, paket membership, testimoni, FAQ, dan ajakan bergabung.
+- **Fasilitas** — Informasi area latihan, peralatan gym, fasilitas pendukung, dan galeri foto.
+- **Lokasi** — Integrasi Google Maps, petunjuk arah, dan informasi kunjungan pertama.
+- **Kontak** — Formulir kontak yang terhubung dengan WhatsApp dan email, jam operasional, serta kanal komunikasi lainnya.
+- **Tentang Kami** — Cerita bisnis, nilai utama, visi, misi, dan tujuan.
+- **Halaman 404** — Halaman khusus untuk alamat yang tidak ditemukan.
+- **Navigasi Responsif** — Tampilan navigasi desktop dan menu mobile.
+- **Animasi Interaktif** — Animasi reveal ketika halaman digulir dan interaksi antarkomponen.
+- **Pengelolaan Metadata** — Judul dokumen yang menyesuaikan setiap halaman.
 
-```bash
-npm install     # pasang dependensi
-npm run dev     # jalankan dev server (default http://localhost:5173)
-```
+## Teknologi yang Digunakan
 
-Perintah lain:
+| Teknologi | Kegunaan |
+|---|---|
+| React 19 | Pengembangan antarmuka pengguna |
+| Vite 8 | Development server dan build tool |
+| Tailwind CSS v4 | Styling dan sistem desain |
+| React Router v7 | Pengelolaan navigasi dan routing |
+| Framer Motion | Animasi dan interaksi |
+| Lucide React | Ikon antarmuka |
+| ESLint | Pemeriksaan kualitas kode |
 
-```bash
-npm run build     # build produksi ke folder dist/
-npm run preview   # pratinjau hasil build
-npm run lint      # cek aturan ESLint
-```
+## Struktur Proyek
 
-## Struktur Folder
-
-```
-.
-├── public/                  # Aset statis yang disajikan apa adanya (favicon)
+```text
+raider-gym/
+├── public/
 ├── src/
 │   ├── assets/
-│   │   ├── brand/           # File logo & varian brand (sumber desain)
-│   │   ├── images/          # Foto gym, lokasi, dan foto eksterior
-│   │   └── media/           # Video tur gym
+│   │   ├── brand/
+│   │   ├── images/
+│   │   └── media/
 │   ├── components/
-│   │   ├── contact/         # Komponen khusus halaman Contact
-│   │   ├── facilities/      # Kartu fasilitas & galeri
-│   │   ├── home/            # Section-section beranda (Hero, Faq, dll.)
-│   │   ├── layout/          # Navbar & Footer
-│   │   └── ui/              # Komponen dasar: Button, Logo, Accordion, Reveal, ...
-│   ├── data/site.js         # Sumber tunggal konten: kontak, harga, FAQ, fasilitas
-│   ├── hooks/               # Custom hook (useDocumentTitle)
-│   ├── layouts/             # MainLayout (Navbar + Outlet + Footer)
-│   ├── pages/               # Satu file per halaman/route
-│   ├── App.jsx              # Definisi route
-│   ├── main.jsx             # Entry point React
-│   └── index.css            # Tailwind + token desain (warna, font, utilitas)
-├── index.html               # HTML shell, meta tag, dan font
-├── vite.config.js           # Konfigurasi plugin React & Tailwind
-└── eslint.config.js
+│   │   ├── contact/
+│   │   ├── facilities/
+│   │   ├── home/
+│   │   ├── layout/
+│   │   └── ui/
+│   ├── data/
+│   │   └── site.js
+│   ├── hooks/
+│   ├── layouts/
+│   ├── pages/
+│   ├── App.jsx
+│   ├── main.jsx
+│   └── index.css
+├── index.html
+├── vite.config.js
+├── eslint.config.js
+└── package.json
 ```
 
-## Kustomisasi Konten
+## Instalasi dan Menjalankan Proyek
 
-Hampir semua teks dan data bisnis berada di **`src/data/site.js`**. Ubah di satu
-tempat, perubahan otomatis tersebar ke seluruh halaman:
+### Persyaratan
 
-- `site` — nama, tagline, nomor WhatsApp/telepon, email, Instagram, alamat,
-  patokan, jam operasional, dan URL Google Maps.
-- `memberships` — nama paket, harga, dan daftar benefit.
-- `facilities` / `supportingFacilities` — fasilitas utama dan pendukung.
-- `faqs`, `testimonials`, `values`, `visionMission` — konten naratif.
-- `images` — pemetaan foto dari `src/assets` supaya mudah diganti.
+- Node.js versi 20 atau lebih baru.
+- npm.
 
-### Sebelum dipakai untuk data asli
+### 1. Clone Repository
 
-Beberapa nilai masih berupa *placeholder* dan perlu diganti:
+```bash
+git clone https://github.com/salsasabila16/umkm-gym.git
+```
 
-1. Nomor WhatsApp (`whatsapp` & `whatsappDisplay`) dan telepon.
-2. Email, akun Instagram, dan alamat lengkap gym.
-3. `mapQuery` / `mapEmbedUrl` — sesuaikan dengan lokasi resmi di Google Maps.
-4. Testimoni — saat ini berisi data demo.
+### 2. Masuk ke Direktori Proyek
 
-### Mengganti foto atau video
+```bash
+cd umkm-gym
+```
 
-Letakkan file baru di `src/assets/images` (atau `src/assets/media` untuk video),
-lalu perbarui impor pada `src/data/site.js`. Vite akan mengoptimalkan dan
-memberi nama file ber-hash saat build.
+### 3. Instal Dependensi
 
-### Menyesuaikan warna & font
+```bash
+npm install
+```
 
-Token desain ada di blok `@theme` pada `src/index.css` (mis. `--color-flame`,
-`--color-ink`, `--color-cream`). Mengubah token di sana akan mengubah tampilan
-seluruh situs secara konsisten.
+### 4. Jalankan Development Server
 
-## Catatan Teknis
+```bash
+npm run dev
+```
 
-- `.venv-image/` adalah Python virtualenv (dengan Pillow) yang hanya dipakai
-  untuk mengolah aset gambar. Folder ini sudah diabaikan Git dan **tidak**
-  dibutuhkan untuk menjalankan website.
-- Karena memakai React Router, hosting perlu aturan *fallback* ke
-  `index.html` agar URL seperti `/facilities` tetap bisa dibuka langsung
-  (Netlify: `_redirects`, Vercel: `rewrites`, Nginx: `try_files`).
-- `dist/` adalah hasil build dan dapat dihapus kapan saja; dibuat ulang lewat
-  `npm run build`.
+Buka alamat berikut melalui browser:
 
-## Lisensi
+```text
+http://localhost:5173
+```
 
-Proyek ini dibuat untuk keperluan pembelajaran dan profil UMKM. Seluruh foto dan
-logo RAIDER Gym merupakan milik pemilik usaha.
+## Perintah yang Tersedia
+
+| Perintah | Keterangan |
+|---|---|
+| `npm run dev` | Menjalankan development server |
+| `npm run build` | Membuat build untuk produksi |
+| `npm run preview` | Menjalankan pratinjau hasil build |
+| `npm run lint` | Memeriksa kualitas kode menggunakan ESLint |
+
+## Pengelolaan Konten
+
+Sebagian besar informasi bisnis dan konten website dikelola secara terpusat melalui:
+
+```text
+src/data/site.js
+```
+
+Pendekatan ini mempermudah perubahan informasi tanpa harus mengubah banyak komponen secara terpisah.
+
+| Konfigurasi | Keterangan |
+|---|---|
+| `site` | Identitas bisnis, kontak, alamat, dan jam operasional |
+| `memberships` | Paket membership, harga, dan keuntungan |
+| `facilities` | Daftar fasilitas utama gym |
+| `supportingFacilities` | Daftar fasilitas pendukung |
+| `faqs` | Pertanyaan yang sering diajukan |
+| `testimonials` | Testimoni pelanggan |
+| `values` | Nilai utama bisnis |
+| `visionMission` | Visi, misi, dan tujuan bisnis |
+| `images` | Pengaturan aset gambar |
+
+## Kustomisasi Website
+
+### Informasi Bisnis
+
+Ubah konfigurasi `site` pada `src/data/site.js` untuk menyesuaikan:
+
+- Nama dan tagline gym.
+- Nomor WhatsApp dan telepon.
+- Email dan Instagram.
+- Alamat lengkap.
+- Jam operasional.
+- Lokasi Google Maps.
+
+### Mengganti Gambar dan Video
+
+Letakkan aset baru pada direktori:
+
+```text
+src/assets/images/
+src/assets/media/
+```
+
+Kemudian sesuaikan referensi aset melalui `src/data/site.js`.
+
+### Menyesuaikan Tampilan
+
+Pengaturan warna, tipografi, dan token desain tersedia pada blok `@theme` di:
+
+```text
+src/index.css
+```
+
+Perubahan pada token desain dapat diterapkan secara konsisten ke seluruh tampilan website.
+
+## Build untuk Produksi
+
+Buat hasil build menggunakan perintah:
+
+```bash
+npm run build
+```
+
+Hasil build akan tersimpan pada direktori:
+
+```text
+dist/
+```
+
+Untuk melihat hasil build secara lokal:
+
+```bash
+npm run preview
+```
+
+## Catatan Pengembangan
+
+Sebelum website digunakan untuk operasional bisnis sebenarnya, pastikan seluruh informasi demonstrasi sudah diperbarui:
+
+- Nomor WhatsApp dan telepon.
+- Email dan akun Instagram.
+- Alamat resmi gym.
+- URL dan lokasi Google Maps.
+- Data testimoni yang masih menggunakan konten demo.
+
+---
+
+**Dikembangkan oleh [Salsa Sabila Humaira](https://github.com/salsasabila16)**
+
+Repository: [salsasabila16/umkm-gym](https://github.com/salsasabila16/umkm-gym)
