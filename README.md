@@ -186,18 +186,3 @@ Untuk melihat hasil build secara lokal:
 npm run preview
 ```
 
-## Catatan Pengembangan
-
-Sebelum website digunakan untuk operasional bisnis sebenarnya, pastikan seluruh informasi demonstrasi sudah diperbarui:
-
-- Nomor WhatsApp dan telepon.
-- Email dan akun Instagram.
-- Alamat resmi gym.
-- URL dan lokasi Google Maps.
-- Data testimoni yang masih menggunakan konten demo.
-
----
-
-**Dikembangkan oleh [Salsa Sabila Humaira](https://github.com/salsasabila16)**
-
-Repository: [salsasabila16/umkm-gym](https://github.com/salsasabila16/umkm-gym)
