@@ -1,9 +1,95 @@
 import { ArrowUpRight, Check } from 'lucide-react'
 
-import { memberships } from '../../data/site'
+import { memberships, site } from '../../data/site'
+import { whatsappHref } from '../../lib/links'
 import { Button } from '../ui/Button'
 import { Reveal } from '../ui/Reveal'
 import { SectionHeading } from '../ui/SectionHeading'
+
+function MembershipCard({ plan }) {
+  const isFeatured = plan.highlighted
+
+  return (
+    <div
+      className={`relative flex h-full flex-col rounded-[1.6rem] border p-6 transition-transform duration-300 sm:p-7 ${
+        isFeatured
+          ? 'border-flame bg-flame text-white shadow-[0_30px_70px_-40px_rgba(20,83,45,0.45)] lg:-translate-y-3'
+          : 'border-white/10 bg-white/[0.03] text-white hover:-translate-y-1 hover:border-white/20'
+      }`}
+    >
+      {plan.badge ? (
+        <span className="absolute right-5 top-5 rounded-full bg-ink px-3 py-1 text-[9px] font-bold uppercase tracking-[0.16em] text-white">
+          {plan.badge}
+        </span>
+      ) : null}
+
+      <p
+        className={`text-[11px] font-bold uppercase tracking-[0.22em] ${
+          isFeatured ? 'text-white/70' : 'text-flame-soft'
+        }`}
+      >
+        Paket {plan.name}
+      </p>
+
+      <div className="mt-6 flex items-end gap-1.5">
+        <span className="mb-1.5 text-sm font-semibold text-white/70">Rp</span>
+        <span className="text-4xl font-extrabold tracking-tight">
+          {plan.price}
+        </span>
+        <span className="mb-1.5 text-xs font-medium text-white/70">
+          {plan.period}
+        </span>
+      </div>
+
+      <p
+        className={`mt-2 text-sm ${
+          isFeatured ? 'text-white/85' : 'text-white/70'
+        }`}
+      >
+        {plan.description}
+      </p>
+
+      <div
+        className={`my-6 h-px w-full ${
+          isFeatured ? 'bg-white/20' : 'bg-white/10'
+        }`}
+      />
+
+      <ul className="flex flex-1 flex-col gap-3">
+        {plan.features.map((feature) => (
+          <li
+            key={feature}
+            className={`flex items-start gap-2.5 text-[13.5px] leading-snug ${
+              isFeatured ? 'text-white/85' : 'text-white/65'
+            }`}
+          >
+            <span
+              className={`mt-0.5 grid size-4 shrink-0 place-items-center rounded-full ${
+                isFeatured
+                  ? 'bg-white/20 text-white'
+                  : 'bg-flame/15 text-flame-soft'
+              }`}
+            >
+              <Check className="size-2.5" strokeWidth={3} />
+            </span>
+            {feature}
+          </li>
+        ))}
+      </ul>
+
+      <Button
+        href={whatsappHref(site.whatsapp)}
+        target="_blank"
+        rel="noreferrer"
+        variant={isFeatured ? 'secondary' : 'outline'}
+        className="mt-8 w-full"
+      >
+        Tanya Paket {plan.name}
+        <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+      </Button>
+    </div>
+  )
+}
 
 export function Memberships() {
   return (
@@ -35,92 +121,7 @@ export function Memberships() {
         <div className="mt-12 grid gap-5 md:grid-cols-3 lg:mt-16 lg:gap-6">
           {memberships.map((plan, index) => (
             <Reveal key={plan.name} delay={index * 0.08}>
-              <div
-                className={`relative flex h-full flex-col rounded-[1.6rem] border p-6 transition-transform duration-300 sm:p-7 ${
-                  plan.highlighted
-                    ? 'border-flame bg-flame text-white shadow-[0_30px_70px_-40px_rgba(20,83,45,0.45)] lg:-translate-y-3'
-                    : 'border-white/10 bg-white/[0.03] text-white hover:-translate-y-1 hover:border-white/20'
-                }`}
-              >
-                {plan.badge ? (
-                  <span className="absolute right-5 top-5 rounded-full bg-ink px-3 py-1 text-[9px] font-bold uppercase tracking-[0.16em] text-white">
-                    {plan.badge}
-                  </span>
-                ) : null}
-
-                <p
-                  className={`text-[11px] font-bold uppercase tracking-[0.22em] ${
-                    plan.highlighted ? 'text-white/70' : 'text-flame-soft'
-                  }`}
-                >
-                  Paket {plan.name}
-                </p>
-
-                <div className="mt-6 flex items-end gap-1.5">
-                  <span
-                    className={`mb-1.5 text-sm font-semibold ${
-                      plan.highlighted ? 'text-white/70' : 'text-white/70'
-                    }`}
-                  >
-                    Rp
-                  </span>
-                  <span className="text-4xl font-extrabold tracking-tight">
-                    {plan.price}
-                  </span>
-                  <span
-                    className={`mb-1.5 text-xs font-medium ${
-                      plan.highlighted ? 'text-white/70' : 'text-white/70'
-                    }`}
-                  >
-                    {plan.period}
-                  </span>
-                </div>
-
-                <p
-                  className={`mt-2 text-sm ${
-                    plan.highlighted ? 'text-white/85' : 'text-white/70'
-                  }`}
-                >
-                  {plan.description}
-                </p>
-
-                <div
-                  className={`my-6 h-px w-full ${
-                    plan.highlighted ? 'bg-white/20' : 'bg-white/10'
-                  }`}
-                />
-
-                <ul className="flex flex-1 flex-col gap-3">
-                  {plan.features.map((feature) => (
-                    <li
-                      key={feature}
-                      className={`flex items-start gap-2.5 text-[13.5px] leading-snug ${
-                        plan.highlighted ? 'text-white/85' : 'text-white/65'
-                      }`}
-                    >
-                      <span
-                        className={`mt-0.5 grid size-4 shrink-0 place-items-center rounded-full ${
-                          plan.highlighted
-                            ? 'bg-white/20 text-white'
-                            : 'bg-flame/15 text-flame-soft'
-                        }`}
-                      >
-                        <Check className="size-2.5" strokeWidth={3} />
-                      </span>
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
-
-                <Button
-                  to="/contact"
-                  variant={plan.highlighted ? 'secondary' : 'outline'}
-                  className="mt-8 w-full"
-                >
-                  Tanya Paket {plan.name}
-                  <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </Button>
-              </div>
+              <MembershipCard plan={plan} />
             </Reveal>
           ))}
         </div>

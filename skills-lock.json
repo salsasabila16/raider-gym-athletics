@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "code-refactoring-refactor-clean": {
+      "commit": "9e05ce648f142a2231fa2f616bb0928f535e0fd7",
+      "computedHash": "d34f5dbbf149a28c90672075e21c13ba0d2011923364c92294cdf4a5f6b6a880",
+      "skillPath": "skills/code-refactoring-refactor-clean/SKILL.md",
+      "source": "sickn33/agentic-awesome-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

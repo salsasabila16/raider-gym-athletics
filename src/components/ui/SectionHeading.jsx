@@ -8,16 +8,21 @@ export function SectionHeading({
   action,
 }) {
   const isDark = theme === 'dark'
-  const alignment =
-    align === 'center'
-      ? 'items-center text-center mx-auto'
-      : 'items-start text-left'
+  const isCentered = align === 'center'
 
   return (
     <div
-      className={`flex w-full flex-col gap-6 ${align === 'center' ? 'mx-auto max-w-3xl' : 'md:flex-row md:items-end md:justify-between'} ${className}`}
+      className={`flex w-full flex-col gap-6 ${
+        isCentered
+          ? 'mx-auto max-w-3xl'
+          : 'md:flex-row md:items-end md:justify-between'
+      } ${className}`}
     >
-      <div className={`flex max-w-2xl flex-col gap-4 ${alignment}`}>
+      <div
+        className={`flex max-w-2xl flex-col gap-4 ${
+          isCentered ? 'mx-auto items-center text-center' : 'items-start text-left'
+        }`}
+      >
         {eyebrow ? (
           <span
             className={`eyebrow ${isDark ? 'text-flame-soft' : 'text-flame'}`}

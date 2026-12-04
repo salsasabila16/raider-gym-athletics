@@ -5,7 +5,7 @@
   --color-ink: #000000;
   --color-ink-soft: #000000;
   --color-ink-line: #14532d;
-  --color-flame: #14532d;
+  --color-flame: #14532D;
   --color-flame-soft: #ffffff;
   --color-cream: #f3f4f1;
   --color-sand: rgba(20, 83, 45, 0.12);
@@ -112,8 +112,8 @@
     bottom: auto !important;
     left: 50% !important;
     transform: translateX(-50%) !important;
-    width: calc(100% - 48px);
-    max-width: 1320px;
+    width: calc(100% - 48px) !important;
+    max-width: 1320px !important;
     margin: 0 !important;
     z-index: 99999 !important;
   }

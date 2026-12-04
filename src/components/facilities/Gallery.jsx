@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight, X, ZoomIn } from 'lucide-react'
 import { useCallback, useEffect, useState } from 'react'
 
 import { gallery } from '../../data/site'
+import { useBodyScrollLock } from '../../hooks/useBodyScrollLock'
 
 export function Gallery() {
   const [activeIndex, setActiveIndex] = useState(null)
@@ -18,6 +19,8 @@ export function Gallery() {
     )
   }, [])
 
+  useBodyScrollLock(isOpen)
+
   useEffect(() => {
     if (!isOpen) return undefined
 
@@ -27,12 +30,8 @@ export function Gallery() {
       if (event.key === 'ArrowLeft') prev()
     }
 
-    document.body.style.overflow = 'hidden'
     window.addEventListener('keydown', onKeyDown)
-    return () => {
-      document.body.style.overflow = ''
-      window.removeEventListener('keydown', onKeyDown)
-    }
+    return () => window.removeEventListener('keydown', onKeyDown)
   }, [isOpen, close, next, prev])
 
   return (

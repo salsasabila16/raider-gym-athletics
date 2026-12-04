@@ -37,7 +37,6 @@ export const images = {
 export const navLinks = [
   { label: 'Beranda', to: '/' },
   { label: 'Facilities', to: '/facilities' },
-  { label: 'Contact', to: '/contact' },
   { label: 'Peta', to: '/peta' },
   { label: 'Tentang Kami', to: '/tentang-kami' },
 ]
@@ -63,7 +62,6 @@ export const site = {
   addressNote:
     'Jl. Batalyon No.323, Purwaharja, Kec. Purwaharja, Kota Banjar, Jawa Barat 46331, Indonesia',
   landmark: 'Patokan: Gerbang Yonif R 323 / Buaya Putih Kostrad',
-  mapQuery: 'YONIF R 323 Buaya Putih Kostrad',
   mapEmbedUrl: `https://www.google.com/maps?q=${mapQuery}&z=16&output=embed`,
   mapLink: `https://www.google.com/maps/search/?api=1&query=${mapQuery}`,
 
@@ -73,13 +71,6 @@ export const site = {
     { day: 'Minggu', time: '07.00 – 20.00' },
   ],
 }
-
-export const stats = [
-  { value: '30+', label: 'Peralatan latihan' },
-  { value: '7', label: 'Hari buka / minggu' },
-  { value: '06–22', label: 'Jam operasional' },
-  { value: 'All', label: 'Level pengalaman' },
-]
 
 export const whyChoose = [
   {
@@ -262,17 +253,15 @@ export const supportingFacilities = [
   'Shower',
   'AC & ventilasi',
   'Area parkir',
-  'Air minum',
-  'Wi-Fi',
 ]
 
 export const gallery = [
-  { image: gym1, caption: 'Area free weights', span: 'tall' },
-  { image: gym5, caption: 'Mesin kardio', span: 'normal' },
-  { image: gym6, caption: 'Mesin strength', span: 'normal' },
-  { image: gym7, caption: 'Cable & functional', span: 'wide' },
-  { image: gym3, caption: 'Sudut latihan', span: 'normal' },
-  { image: gym2, caption: 'Lantai latihan utama', span: 'normal' },
+  { image: gym1, caption: 'Area free weights' },
+  { image: gym5, caption: 'Mesin kardio' },
+  { image: gym6, caption: 'Mesin strength' },
+  { image: gym7, caption: 'Cable & functional' },
+  { image: gym3, caption: 'Sudut latihan' },
+  { image: gym2, caption: 'Lantai latihan utama' },
 ]
 
 export const locationDetails = {

@@ -17,7 +17,6 @@ Fokus pengembangan meliputi pengalaman pengguna, konsistensi desain, penggunaan 
 - **Beranda** — Hero section dengan video tur gym, statistik bisnis, keunggulan, paket membership, testimoni, FAQ, dan ajakan bergabung.
 - **Fasilitas** — Informasi area latihan, peralatan gym, fasilitas pendukung, dan galeri foto.
 - **Lokasi** — Integrasi Google Maps, petunjuk arah, dan informasi kunjungan pertama.
-- **Kontak** — Formulir kontak yang terhubung dengan WhatsApp dan email, jam operasional, serta kanal komunikasi lainnya.
 - **Tentang Kami** — Cerita bisnis, nilai utama, visi, misi, dan tujuan.
 - **Halaman 404** — Halaman khusus untuk alamat yang tidak ditemukan.
 - **Navigasi Responsif** — Tampilan navigasi desktop dan menu mobile.
@@ -47,7 +46,6 @@ raider-gym/
 │   │   ├── images/
 │   │   └── media/
 │   ├── components/
-│   │   ├── contact/
 │   │   ├── facilities/
 │   │   ├── home/
 │   │   ├── layout/

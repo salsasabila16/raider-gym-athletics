@@ -14,6 +14,7 @@ import { PageHero } from '../components/ui/PageHero'
 import { Reveal } from '../components/ui/Reveal'
 import { SectionHeading } from '../components/ui/SectionHeading'
 import { images, locationDetails, site } from '../data/site'
+import { whatsappHref } from '../lib/links'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 
 export function Peta() {
@@ -24,11 +25,7 @@ export function Peta() {
       <PageHero
         eyebrow="Our Location"
         crumb="Peta"
-        title={
-          <>
-            Temukan Raider
-          </>
-        }
+        title="Temukan Raider"
         description="Lokasi gym, patokan sekitar, dan petunjuk arah dalam satu halaman. Buka peta untuk mendapatkan rute paling akurat dari tempat Anda."
         image={images.exterior}
       >
@@ -42,7 +39,13 @@ export function Peta() {
             <Navigation className="size-4" />
             Buka di Google Maps
           </Button>
-          <Button to="/contact" variant="outline" size="lg">
+          <Button
+            href={whatsappHref(site.whatsapp)}
+            target="_blank"
+            rel="noreferrer"
+            variant="outline"
+            size="lg"
+          >
             <MessageCircle className="size-4" />
             Hubungi Kami
           </Button>

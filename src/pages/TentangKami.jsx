@@ -1,11 +1,12 @@
-import { ArrowUpRight, Check, Eye, Quote, Target } from 'lucide-react'
+import { ArrowUpRight, Eye, Quote, Target } from 'lucide-react'
 
 import { Cta } from '../components/home/Cta'
 import { Button } from '../components/ui/Button'
 import { PageHero } from '../components/ui/PageHero'
 import { Reveal } from '../components/ui/Reveal'
 import { SectionHeading } from '../components/ui/SectionHeading'
-import { aboutStory, images, values, visionMission } from '../data/site'
+import { aboutStory, images, site, values, visionMission } from '../data/site'
+import { whatsappHref } from '../lib/links'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 
 export function TentangKami() {
@@ -30,7 +31,13 @@ export function TentangKami() {
             Lihat Fasilitas
             <ArrowUpRight className="size-4" />
           </Button>
-          <Button to="/contact" variant="outline" size="lg">
+          <Button
+            href={whatsappHref(site.whatsapp)}
+            target="_blank"
+            rel="noreferrer"
+            variant="outline"
+            size="lg"
+          >
             Hubungi Kami
           </Button>
         </div>
@@ -219,7 +226,7 @@ export function TentangKami() {
         </div>
       </section>
 
-      <section className="bg-white pb-20 sm:pb-24 lg:pb-28">
+      <section className="bg-white py-20 sm:py-24 lg:py-28">
         <div className="container-x">
           <Reveal>
             <div className="relative overflow-hidden rounded-[1.8rem] bg-ink">
@@ -251,26 +258,6 @@ export function TentangKami() {
                 </div>
               </div>
             </div>
-          </Reveal>
-
-          <Reveal delay={0.06}>
-            <ul className="mt-8 flex flex-wrap gap-x-8 gap-y-3">
-              {[
-                'Peralatan terawat',
-                'Ruang latihan bersih',
-                'Suasana bersahabat',
-              ].map((item) => (
-                <li
-                  key={item}
-                  className="flex items-center gap-2 text-[12px] font-medium text-muted"
-                >
-                  <span className="grid size-5 place-items-center rounded-full bg-flame/10 text-flame">
-                    <Check className="size-3" strokeWidth={3} />
-                  </span>
-                  {item}
-                </li>
-              ))}
-            </ul>
           </Reveal>
         </div>
       </section>

@@ -1,4 +1,4 @@
-import { ArrowUpRight, MapPin } from 'lucide-react'
+import { MapPin } from 'lucide-react'
 
 import { images } from '../../data/site'
 import { Button } from '../ui/Button'
@@ -35,11 +35,7 @@ export function Cta() {
             bertanya, menjadwalkan kunjungan, atau langsung mendaftar.
           </p>
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Button to="/contact" size="lg">
-              Daftar Sekarang
-              <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </Button>
+          <div className="mt-8 flex justify-center">
             <Button to="/peta" variant="outline" size="lg">
               <MapPin className="size-4" />
               Lihat Lokasi

@@ -1,7 +1,15 @@
-import { ArrowUpRight, AtSign, Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
+import {
+  ArrowUpRight,
+  AtSign,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Phone,
+} from 'lucide-react'
 import { Link } from 'react-router-dom'
 
 import { navLinks, site } from '../../data/site'
+import { mailtoHref, telHref, whatsappHref } from '../../lib/links'
 import { Logo } from '../ui/Logo'
 
 export function Footer() {
@@ -25,7 +33,7 @@ export function Footer() {
               <AtSign className="size-4" />
             </a>
             <a
-              href={`https://wa.me/${site.whatsapp}`}
+              href={whatsappHref(site.whatsapp)}
               target="_blank"
               rel="noreferrer"
               aria-label="WhatsApp RAIDER Gym"
@@ -34,7 +42,7 @@ export function Footer() {
               <MessageCircle className="size-4" />
             </a>
             <a
-              href={`mailto:${site.email}`}
+              href={mailtoHref(site.email)}
               aria-label="Email RAIDER Gym"
               className="grid size-10 place-items-center rounded-full border border-white/15 text-white/70 transition-colors hover:border-flame hover:bg-flame hover:text-white"
             >
@@ -92,7 +100,7 @@ export function Footer() {
             </li>
             <li>
               <a
-                href={`tel:${site.phone.replace(/[^0-9+]/g, '')}`}
+                href={telHref(site.phone)}
                 className="flex items-center gap-3 transition-colors hover:text-white"
               >
                 <Phone className="size-4 shrink-0 text-white" />
@@ -101,7 +109,7 @@ export function Footer() {
             </li>
             <li>
               <a
-                href={`mailto:${site.email}`}
+                href={mailtoHref(site.email)}
                 className="flex items-center gap-3 transition-colors hover:text-white"
               >
                 <Mail className="size-4 shrink-0 text-white" />
@@ -110,7 +118,7 @@ export function Footer() {
             </li>
             <li>
               <a
-                href={`https://wa.me/${site.whatsapp}`}
+                href={whatsappHref(site.whatsapp)}
                 target="_blank"
                 rel="noreferrer"
                 className="flex items-center gap-3 transition-colors hover:text-white"

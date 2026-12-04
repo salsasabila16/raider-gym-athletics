@@ -2,6 +2,8 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Plus } from 'lucide-react'
 import { useState } from 'react'
 
+import { EASE_OUT } from '../../constants/motion'
+
 export function Accordion({ items, defaultOpen = 0 }) {
   const [openIndex, setOpenIndex] = useState(defaultOpen)
 
@@ -60,7 +62,7 @@ export function Accordion({ items, defaultOpen = 0 }) {
                   initial={{ height: 0, opacity: 0 }}
                   animate={{ height: 'auto', opacity: 1 }}
                   exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ duration: 0.35, ease: EASE_OUT }}
                   className="overflow-hidden"
                 >
                   <p className="max-w-xl pb-6 pl-[2.1rem] text-[13.5px] leading-relaxed text-muted sm:text-sm">

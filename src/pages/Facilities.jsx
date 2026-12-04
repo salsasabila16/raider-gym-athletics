@@ -7,7 +7,8 @@ import { Button } from '../components/ui/Button'
 import { PageHero } from '../components/ui/PageHero'
 import { Reveal } from '../components/ui/Reveal'
 import { SectionHeading } from '../components/ui/SectionHeading'
-import { facilities, images, supportingFacilities } from '../data/site'
+import { facilities, images, site, supportingFacilities } from '../data/site'
+import { whatsappHref } from '../lib/links'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 
 export function Facilities() {
@@ -28,7 +29,12 @@ export function Facilities() {
         image={images.gym4}
       >
         <div className="flex flex-col gap-3 sm:flex-row">
-          <Button to="/contact" size="lg">
+          <Button
+            href={whatsappHref(site.whatsapp)}
+            target="_blank"
+            rel="noreferrer"
+            size="lg"
+          >
             Tanya Fasilitas
             <ArrowUpRight className="size-4" />
           </Button>
