@@ -10,7 +10,6 @@ export function Testimonials() {
       <div className="container-x">
         <Reveal>
           <SectionHeading
-            eyebrow="Testimonials"
             title="Cerita dari ruang latihan."
             description="Pengalaman member adalah bagian penting dari RAIDER. Berikut beberapa contoh testimoni untuk menggambarkan suasana gym."
             action={
@@ -24,7 +23,7 @@ export function Testimonials() {
         <div className="mt-12 grid gap-5 md:grid-cols-3">
           {testimonials.map((testimonial, index) => (
             <Reveal key={testimonial.name} delay={index * 0.08}>
-              <figure className="group flex h-full flex-col rounded-[1.5rem] border border-ink/8 bg-white p-6 shadow-[0_20px_50px_-40px_rgba(32,26,26,0.5)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_28px_60px_-38px_rgba(32,26,26,0.55)] sm:p-7">
+              <figure className="group flex h-full flex-col rounded-[1.5rem] border border-ink/8 bg-white p-6 shadow-[0_20px_50px_-40px_rgba(0,0,0,0.5)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_28px_60px_-38px_rgba(0,0,0,0.55)] sm:p-7">
                 <div className="flex items-center justify-between">
                   <div
                     className="flex items-center gap-0.5 text-flame"

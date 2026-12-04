@@ -1,4 +1,11 @@
-import { CheckCircle2, Info, Loader2, MessageCircle, Send } from 'lucide-react'
+import {
+  CheckCircle2,
+  ChevronDown,
+  Info,
+  Loader2,
+  MessageCircle,
+  Send,
+} from 'lucide-react'
 import { useState } from 'react'
 
 import { site } from '../../data/site'
@@ -48,11 +55,14 @@ function validate(values) {
   return errors
 }
 
+const labelClass =
+  'mb-2 block text-[11px] font-bold uppercase tracking-[0.14em] text-ink/70'
+
 const inputClass = (hasError) =>
-  `w-full rounded-xl border bg-cream/60 px-4 py-3 text-sm text-ink placeholder:text-ink/30 transition-colors duration-200 focus:bg-white focus:outline-none ${
+  `w-full rounded-xl border bg-cream/60 px-4 py-3 text-sm text-ink placeholder:text-ink/45 transition-colors duration-200 focus:bg-white focus:outline-none focus:ring-2 ${
     hasError
-      ? 'border-red-400 focus:border-red-500'
-      : 'border-ink/10 focus:border-flame'
+      ? 'border-red-400 focus:border-red-500 focus:ring-red-500/15'
+      : 'border-ink/10 focus:border-flame focus:ring-flame/20'
   }`
 
 export function ContactForm() {
@@ -95,8 +105,8 @@ export function ContactForm() {
 
   if (status === 'success') {
     return (
-      <div className="flex h-full min-h-[28rem] flex-col items-center justify-center rounded-[1.6rem] border border-ink/8 bg-white p-8 text-center shadow-[0_24px_60px_-45px_rgba(32,26,26,0.5)]">
-        <span className="grid size-14 place-items-center rounded-full bg-emerald-50 text-emerald-600">
+      <div className="flex h-full min-h-[28rem] flex-col items-center justify-center rounded-[1.6rem] border border-ink/8 bg-white p-8 text-center shadow-[0_24px_60px_-45px_rgba(0,0,0,0.5)]">
+        <span className="grid size-14 place-items-center rounded-full bg-flame/10 text-flame">
           <CheckCircle2 className="size-7" />
         </span>
         <h3 className="mt-5 text-2xl font-extrabold tracking-tight text-ink">
@@ -112,7 +122,7 @@ export function ContactForm() {
             href={`https://wa.me/${site.whatsapp}`}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-flame px-6 py-3 text-sm font-semibold text-ink transition-colors hover:bg-[#b2e600]"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-flame px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-ink"
           >
             <MessageCircle className="size-4" />
             Chat via WhatsApp
@@ -133,22 +143,28 @@ export function ContactForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="rounded-[1.6rem] border border-ink/8 bg-white p-6 shadow-[0_24px_60px_-45px_rgba(32,26,26,0.5)] sm:p-8"
+      className="rounded-[1.6rem] border border-ink/8 bg-white p-6 shadow-[0_24px_60px_-45px_rgba(0,0,0,0.5)] sm:p-8"
     >
-      <div className="flex items-start gap-3 rounded-xl bg-flame/8 p-4 text-[11.5px] leading-relaxed text-ink/70">
-        <Info className="mt-0.5 size-4 shrink-0 text-flame" />
-        <p>
-          Formulir ini masih berupa simulasi frontend dan belum terhubung ke
-          backend. Gunakan WhatsApp untuk pesan yang perlu segera direspons.
-        </p>
+      <div className="flex items-start gap-3">
+        <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-flame/10 text-flame">
+          <Send className="size-5" />
+        </span>
+        <div className="min-w-0">
+          <h2 className="text-lg font-extrabold leading-tight text-ink">
+            Kirim pesan
+          </h2>
+          <p className="mt-1 text-[13px] leading-relaxed text-muted">
+            Isi formulir ini dan tim RAIDER akan menghubungi kamu melalui
+            WhatsApp atau email.
+          </p>
+        </div>
       </div>
 
-      <div className="mt-6 grid gap-5 sm:grid-cols-2">
+      <div className="my-6 h-px bg-ink/8" />
+
+      <div className="grid gap-5 sm:grid-cols-2">
         <div className="sm:col-span-1">
-          <label
-            htmlFor="fullName"
-            className="mb-2 block text-[11px] font-bold uppercase tracking-[0.14em] text-ink/60"
-          >
+          <label htmlFor="fullName" className={labelClass}>
             Nama Lengkap
           </label>
           <input
@@ -172,10 +188,7 @@ export function ContactForm() {
         </div>
 
         <div className="sm:col-span-1">
-          <label
-            htmlFor="email"
-            className="mb-2 block text-[11px] font-bold uppercase tracking-[0.14em] text-ink/60"
-          >
+          <label htmlFor="email" className={labelClass}>
             Email
           </label>
           <input
@@ -199,10 +212,7 @@ export function ContactForm() {
         </div>
 
         <div>
-          <label
-            htmlFor="whatsapp"
-            className="mb-2 block text-[11px] font-bold uppercase tracking-[0.14em] text-ink/60"
-          >
+          <label htmlFor="whatsapp" className={labelClass}>
             Nomor WhatsApp
           </label>
           <input
@@ -227,31 +237,34 @@ export function ContactForm() {
         </div>
 
         <div>
-          <label
-            htmlFor="subject"
-            className="mb-2 block text-[11px] font-bold uppercase tracking-[0.14em] text-ink/60"
-          >
+          <label htmlFor="subject" className={labelClass}>
             Subjek
           </label>
-          <select
-            id="subject"
-            name="subject"
-            value={values.subject}
-            onChange={handleChange}
-            onBlur={handleBlur}
-            aria-invalid={Boolean(errors.subject)}
-            aria-describedby={errors.subject ? 'subject-error' : undefined}
-            className={`${inputClass(errors.subject)} appearance-none`}
-          >
-            <option value="" disabled>
-              Pilih subjek
-            </option>
-            {subjects.map((subject) => (
-              <option key={subject} value={subject}>
-                {subject}
+          <div className="relative">
+            <select
+              id="subject"
+              name="subject"
+              value={values.subject}
+              onChange={handleChange}
+              onBlur={handleBlur}
+              aria-invalid={Boolean(errors.subject)}
+              aria-describedby={errors.subject ? 'subject-error' : undefined}
+              className={`${inputClass(errors.subject)} cursor-pointer appearance-none pr-10`}
+            >
+              <option value="" disabled>
+                Pilih subjek
               </option>
-            ))}
-          </select>
+              {subjects.map((subject) => (
+                <option key={subject} value={subject}>
+                  {subject}
+                </option>
+              ))}
+            </select>
+            <ChevronDown
+              aria-hidden="true"
+              className="pointer-events-none absolute right-4 top-1/2 size-4 -translate-y-1/2 text-ink/50"
+            />
+          </div>
           {errors.subject ? (
             <p id="subject-error" className="mt-1.5 text-xs text-red-500">
               {errors.subject}
@@ -260,10 +273,7 @@ export function ContactForm() {
         </div>
 
         <div className="sm:col-span-2">
-          <label
-            htmlFor="message"
-            className="mb-2 block text-[11px] font-bold uppercase tracking-[0.14em] text-ink/60"
-          >
+          <label htmlFor="message" className={labelClass}>
             Pesan
           </label>
           <textarea
@@ -286,23 +296,29 @@ export function ContactForm() {
         </div>
       </div>
 
-      <button
-        type="submit"
-        disabled={status === 'submitting'}
-        className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-flame px-6 py-3.5 text-sm font-semibold text-ink shadow-[0_14px_34px_-16px_rgba(198,255,0,0.9)] transition-all duration-300 hover:bg-[#b2e600] disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
-      >
-        {status === 'submitting' ? (
-          <>
-            <Loader2 className="size-4 animate-spin" />
-            Memproses...
-          </>
-        ) : (
-          <>
-            Kirim Pesan
-            <Send className="size-4" />
-          </>
-        )}
-      </button>
+      <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <button
+          type="submit"
+          disabled={status === 'submitting'}
+          className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-flame px-6 py-3.5 text-sm font-semibold text-white shadow-[0_14px_34px_-16px_rgba(20,83,45,0.5)] transition-all duration-300 hover:bg-ink disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
+        >
+          {status === 'submitting' ? (
+            <>
+              <Loader2 className="size-4 animate-spin" />
+              Memproses...
+            </>
+          ) : (
+            <>
+              Kirim Pesan
+              <Send className="size-4" />
+            </>
+          )}
+        </button>
+        <p className="flex items-start gap-1.5 text-[11px] leading-relaxed text-muted sm:max-w-[15rem] sm:justify-end sm:text-right">
+          <Info className="mt-px size-3.5 shrink-0 text-flame" />
+          Simulasi frontend — pesan belum terkirim ke server.
+        </p>
+      </div>
     </form>
   )
 }

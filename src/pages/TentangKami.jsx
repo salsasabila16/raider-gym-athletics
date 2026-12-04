@@ -117,10 +117,10 @@ export function TentangKami() {
           <div className="mt-12 grid gap-5 lg:grid-cols-[0.95fr_1.05fr] lg:gap-6">
             <Reveal>
               <div className="flex h-full flex-col rounded-[1.6rem] border border-flame/30 bg-flame/[0.07] p-7 sm:p-8">
-                <span className="grid size-11 place-items-center rounded-xl bg-flame text-ink">
+                <span className="grid size-11 place-items-center rounded-xl bg-flame text-white">
                   <Eye className="size-5" strokeWidth={1.8} />
                 </span>
-                <p className="mt-6 text-[10px] font-bold uppercase tracking-[0.2em] text-flame">
+                <p className="mt-6 text-[10px] font-bold uppercase tracking-[0.2em] text-flame-soft">
                   Visi
                 </p>
                 <p className="mt-3 text-xl font-bold leading-snug text-white sm:text-2xl">
@@ -131,7 +131,7 @@ export function TentangKami() {
 
             <Reveal delay={0.08}>
               <div className="h-full rounded-[1.6rem] border border-white/10 bg-white/[0.03] p-7 sm:p-8">
-                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/40">
+                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/65">
                   Misi
                 </p>
                 <ul className="mt-5 space-y-4">
@@ -140,7 +140,7 @@ export function TentangKami() {
                       key={mission}
                       className="flex items-start gap-3.5 border-b border-white/8 pb-4 last:border-0 last:pb-0"
                     >
-                      <span className="mt-0.5 text-[10px] font-bold tracking-[0.14em] text-flame">
+                      <span className="mt-0.5 text-[10px] font-bold tracking-[0.14em] text-flame-soft">
                         0{index + 1}
                       </span>
                       <span className="text-[13.5px] leading-relaxed text-white/70">
@@ -170,8 +170,8 @@ export function TentangKami() {
               const Icon = value.icon
               return (
                 <Reveal key={value.title} delay={index * 0.06}>
-                  <div className="group flex h-full flex-col rounded-[1.4rem] border border-ink/8 bg-cream/50 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-flame/35 hover:bg-white hover:shadow-[0_24px_50px_-40px_rgba(32,26,26,0.5)]">
-                    <span className="grid size-11 place-items-center rounded-xl bg-flame/10 text-flame transition-colors duration-300 group-hover:bg-flame group-hover:text-ink">
+                  <div className="group flex h-full flex-col rounded-[1.4rem] border border-ink/8 bg-cream/50 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-flame/35 hover:bg-white hover:shadow-[0_24px_50px_-40px_rgba(0,0,0,0.5)]">
+                    <span className="grid size-11 place-items-center rounded-xl bg-flame/10 text-flame transition-colors duration-300 group-hover:bg-flame group-hover:text-white">
                       <Icon className="size-5" strokeWidth={1.8} />
                     </span>
                     <h3 className="mt-5 text-[17px] font-bold text-ink">
@@ -234,7 +234,7 @@ export function TentangKami() {
                 className="absolute inset-0 bg-gradient-to-r from-ink via-ink/80 to-ink/30"
               />
               <div className="absolute inset-0 flex flex-col justify-center p-7 sm:p-12">
-                <p className="eyebrow text-flame">Suasana Latihan</p>
+                <p className="eyebrow text-white">Suasana Latihan</p>
                 <h2 className="mt-4 max-w-md text-2xl font-extrabold leading-tight text-white sm:text-3xl">
                   Ruang yang sama, tujuan yang berbeda-beda.
                 </h2>

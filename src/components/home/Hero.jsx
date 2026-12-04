@@ -1,7 +1,7 @@
 import { motion, useReducedMotion } from 'framer-motion'
-import { ArrowDownRight, ArrowUpRight, Clock, MapPin } from 'lucide-react'
+import { ArrowDownRight, ArrowUpRight } from 'lucide-react'
 
-import { images, site, stats } from '../../data/site'
+import { images, stats } from '../../data/site'
 import { Button } from '../ui/Button'
 
 export function Hero() {
@@ -50,7 +50,7 @@ export function Hero() {
           animate={shouldReduceMotion ? undefined : 'show'}
           className="max-w-3xl"
         >
-          <motion.p variants={item} className="eyebrow text-flame">
+          <motion.p variants={item} className="eyebrow text-white">
             RAIDER GYM · FITNESS CLUB
           </motion.p>
 
@@ -60,7 +60,7 @@ export function Hero() {
           >
             Bangun versi
             <br />
-            <span className="text-flame">terkuat</span> dirimu.
+            <span className="text-flame-soft">terkuat</span> dirimu.
           </motion.h1>
 
           <motion.p
@@ -98,28 +98,12 @@ export function Hero() {
               <p className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
                 {stat.value}
               </p>
-              <p className="mt-1 text-[11px] uppercase tracking-[0.14em] text-white/45">
+              <p className="mt-1 text-[11px] uppercase tracking-[0.14em] text-white/65">
                 {stat.label}
               </p>
             </div>
           ))}
         </motion.div>
-      </div>
-
-      <div className="pointer-events-none absolute bottom-24 right-8 hidden w-52 rounded-2xl border border-white/15 bg-ink/55 p-4 backdrop-blur-md xl:block">
-        <div className="flex items-start gap-3">
-          <MapPin className="mt-0.5 size-4 shrink-0 text-flame" />
-          <div>
-            <p className="text-xs font-semibold text-white">Lokasi mudah dijangkau</p>
-            <p className="mt-1 text-[11px] leading-relaxed text-white/50">
-              Lihat peta dan petunjuk menuju gym.
-            </p>
-          </div>
-        </div>
-        <div className="mt-4 flex items-center gap-2 border-t border-white/10 pt-3 text-[11px] text-white/50">
-          <Clock className="size-3.5 text-flame" />
-          {site.hours[0].day}, {site.hours[0].time}
-        </div>
       </div>
     </section>
   )

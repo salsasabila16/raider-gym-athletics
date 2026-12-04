@@ -1,14 +1,14 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-ink: #201a1a;
-  --color-ink-soft: #2a2222;
-  --color-ink-line: #3a3131;
-  --color-flame: #c6ff00;
-  --color-flame-soft: #d8ff66;
-  --color-cream: #f7f3ef;
-  --color-sand: #ede6df;
-  --color-muted: #6f6560;
+  --color-ink: #000000;
+  --color-ink-soft: #000000;
+  --color-ink-line: #14532d;
+  --color-flame: #14532d;
+  --color-flame-soft: #ffffff;
+  --color-cream: #f3f4f1;
+  --color-sand: rgba(20, 83, 45, 0.12);
+  --color-muted: rgba(0, 0, 0, 0.6);
 
   --font-sans:
     'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
@@ -17,8 +17,8 @@
     'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
     sans-serif;
 
-  --shadow-soft: 0 24px 60px -30px rgba(32, 26, 26, 0.35);
-  --shadow-card: 0 18px 40px -28px rgba(32, 26, 26, 0.45);
+  --shadow-soft: 0 24px 60px -30px rgba(0, 0, 0, 0.35);
+  --shadow-card: 0 18px 40px -28px rgba(0, 0, 0, 0.45);
 
   --animate-marquee: marquee 32s linear infinite;
 
@@ -51,7 +51,7 @@
 
   ::selection {
     background-color: var(--color-flame);
-    color: var(--color-ink);
+    color: #ffffff;
   }
 
   :focus-visible {

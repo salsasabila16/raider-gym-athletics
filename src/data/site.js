@@ -112,7 +112,7 @@ export const whyChoose = [
 export const memberships = [
   {
     name: 'Harian',
-    price: '25.000',
+    price: '10.000',
     period: '/ hari',
     description: 'Coba dulu, rasakan suasananya.',
     features: [
@@ -125,7 +125,7 @@ export const memberships = [
   },
   {
     name: 'Bulanan',
-    price: '200.000',
+    price: '300.000',
     period: '/ bulan',
     description: 'Pilihan tepat untuk rutinitas baru.',
     features: [
@@ -139,7 +139,7 @@ export const memberships = [
   },
   {
     name: 'Tahunan',
-    price: '1.800.000',
+    price: '3.650.000',
     period: '/ tahun',
     description: 'Komitmen penuh, hasil maksimal.',
     features: [

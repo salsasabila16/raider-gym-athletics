@@ -116,7 +116,7 @@ export function Gallery() {
               />
               <figcaption className="mt-4 text-center text-sm text-white/70">
                 {gallery[activeIndex].caption}
-                <span className="ml-2 text-white/35">
+                <span className="ml-2 text-white/60">
                   {activeIndex + 1} / {gallery.length}
                 </span>
               </figcaption>

@@ -26,7 +26,7 @@ export function Accordion({ items, defaultOpen = 0 }) {
                 <span className="flex items-baseline gap-4">
                   <span
                     className={`text-[10px] font-bold tracking-[0.18em] transition-colors ${
-                      isOpen ? 'text-flame' : 'text-ink/30'
+                      isOpen ? 'text-flame' : 'text-ink/50'
                     }`}
                   >
                     0{index + 1}
@@ -42,7 +42,7 @@ export function Accordion({ items, defaultOpen = 0 }) {
                 <span
                   className={`grid size-8 shrink-0 place-items-center rounded-full border transition-all duration-300 ${
                     isOpen
-                      ? 'rotate-45 border-flame bg-flame text-ink'
+                      ? 'rotate-45 border-flame bg-flame text-white'
                       : 'border-ink/15 text-ink group-hover:border-flame group-hover:text-flame'
                   }`}
                 >

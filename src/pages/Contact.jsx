@@ -17,7 +17,7 @@ import { SectionHeading } from '../components/ui/SectionHeading'
 import { images, site } from '../data/site'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 
-const infoCards = [
+const channels = [
   {
     icon: Phone,
     label: 'Telepon',
@@ -38,6 +38,32 @@ const infoCards = [
     external: true,
   },
 ]
+
+const arrowClass =
+  'size-4 shrink-0 text-ink/40 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-flame'
+
+function ChannelRow({ icon: Icon, label, value, href, external }) {
+  return (
+    <a
+      href={href}
+      {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}
+      className="group flex items-center gap-4 px-5 py-4 transition-colors hover:bg-cream/60 sm:px-6"
+    >
+      <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-flame/10 text-flame">
+        <Icon className="size-[18px]" />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block text-[10px] font-bold uppercase tracking-[0.16em] text-ink/60">
+          {label}
+        </span>
+        <span className="mt-0.5 block truncate text-sm font-semibold text-ink">
+          {value}
+        </span>
+      </span>
+      <ArrowUpRight className={arrowClass} />
+    </a>
+  )
+}
 
 export function Contact() {
   useDocumentTitle('Contact')
@@ -74,136 +100,117 @@ export function Contact() {
       </PageHero>
 
       <section className="bg-cream py-20 sm:py-24 lg:py-28">
-        <div className="container-x grid gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
-          <div>
-            <Reveal>
-              <SectionHeading
-                eyebrow="Hubungi Kami"
-                title="Kami siap membantu."
-                description="Pilih kanal yang paling sesuai. Untuk pertanyaan cepat, WhatsApp adalah cara tercepat untuk terhubung dengan tim kami."
-              />
-            </Reveal>
+        <div className="container-x">
+          <Reveal>
+            <SectionHeading
+              eyebrow="Hubungi Kami"
+              title="Kami siap membantu."
+              description="Pilih kanal yang paling sesuai. Untuk pertanyaan cepat, WhatsApp adalah cara tercepat untuk terhubung dengan tim kami."
+            />
+          </Reveal>
 
-            <Reveal delay={0.06}>
-              <div className="mt-8 overflow-hidden rounded-[1.5rem] bg-ink p-6 text-white sm:p-7">
-                <div className="flex items-start justify-between gap-4">
-                  <span className="grid size-11 place-items-center rounded-xl bg-flame/15 text-flame">
-                    <MessageCircle className="size-5" />
-                  </span>
-                  <span className="rounded-full border border-emerald-400/25 bg-emerald-400/10 px-3 py-1 text-[9px] font-bold uppercase tracking-[0.16em] text-emerald-300">
-                    Respons cepat
-                  </span>
-                </div>
-                <p className="mt-4 text-lg font-bold">WhatsApp RAIDER</p>
-                <p className="mt-1 text-sm text-white/55">{site.whatsappDisplay}</p>
-                <p className="mt-3 text-xs leading-relaxed text-white/40">
-                  Balasan mengikuti jam operasional gym. Nomor ini adalah
-                  placeholder dan dapat diganti dengan nomor bisnis asli.
-                </p>
-                <a
-                  href={`https://wa.me/${site.whatsapp}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-5 inline-flex items-center gap-2 rounded-full bg-flame px-5 py-2.5 text-xs font-semibold text-ink transition-colors hover:bg-[#b2e600]"
-                >
-                  Buka WhatsApp
-                  <ArrowUpRight className="size-3.5" />
-                </a>
-              </div>
-            </Reveal>
-
-            <div className="mt-5 grid gap-4 sm:grid-cols-2">
-              {infoCards.map((card, index) => {
-                const Icon = card.icon
-                return (
-                  <Reveal key={card.label} delay={0.08 + index * 0.05}>
+          <div className="mt-12 grid items-start gap-6 lg:mt-14 lg:grid-cols-[0.92fr_1.08fr] lg:gap-8">
+            <div className="flex flex-col gap-5">
+              <Reveal delay={0.04}>
+                <div className="relative overflow-hidden rounded-[1.6rem] bg-ink p-6 text-white sm:p-7">
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -right-16 -top-16 size-44 rounded-full bg-flame/15 blur-[70px]"
+                  />
+                  <div className="relative">
+                    <div className="flex items-center justify-between gap-4">
+                      <span className="grid size-11 place-items-center rounded-xl bg-flame/15 text-flame-soft">
+                        <MessageCircle className="size-5" />
+                      </span>
+                      <span className="rounded-full border border-flame/25 bg-flame/10 px-3 py-1 text-[9px] font-bold uppercase tracking-[0.16em] text-flame-soft">
+                        Respons cepat
+                      </span>
+                    </div>
+                    <p className="mt-5 text-[10px] font-bold uppercase tracking-[0.16em] text-white/65">
+                      WhatsApp RAIDER
+                    </p>
+                    <p className="mt-1 text-xl font-bold tracking-tight">
+                      {site.whatsappDisplay}
+                    </p>
+                    <p className="mt-2 text-xs leading-relaxed text-white/65">
+                      Balasan mengikuti jam operasional gym.
+                    </p>
                     <a
-                      href={card.href}
-                      {...(card.external
-                        ? { target: '_blank', rel: 'noreferrer' }
-                        : {})}
-                      className="group flex h-full flex-col rounded-[1.2rem] border border-ink/8 bg-white p-5 transition-colors hover:border-flame/40"
+                      href={`https://wa.me/${site.whatsapp}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-flame px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-ink"
                     >
-                      <div className="flex items-center justify-between">
-                        <span className="grid size-9 place-items-center rounded-lg bg-flame/10 text-flame">
-                          <Icon className="size-4" />
-                        </span>
-                        <ArrowUpRight className="size-4 text-ink/20 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-flame" />
-                      </div>
-                      <p className="mt-4 text-[10px] font-bold uppercase tracking-[0.16em] text-ink/40">
-                        {card.label}
-                      </p>
-                      <p className="mt-1 break-all text-sm font-semibold text-ink">
-                        {card.value}
-                      </p>
+                      Mulai chat
+                      <ArrowUpRight className="size-4" />
                     </a>
-                  </Reveal>
-                )
-              })}
-
-              <Reveal delay={0.18}>
-                <Link
-                  to="/peta"
-                  className="group flex h-full flex-col rounded-[1.2rem] border border-ink/8 bg-white p-5 transition-colors hover:border-flame/40"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="grid size-9 place-items-center rounded-lg bg-flame/10 text-flame">
-                      <MapPin className="size-4" />
-                    </span>
-                    <ArrowUpRight className="size-4 text-ink/20 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-flame" />
                   </div>
-                  <p className="mt-4 text-[10px] font-bold uppercase tracking-[0.16em] text-ink/40">
-                    Lokasi
-                  </p>
-                  <p className="mt-1 text-sm font-semibold leading-snug text-ink">
-                    Lihat alamat & petunjuk arah
-                  </p>
-                </Link>
+                </div>
+              </Reveal>
+
+              <Reveal delay={0.08}>
+                <ul className="divide-y divide-ink/8 overflow-hidden rounded-[1.6rem] border border-ink/8 bg-white">
+                  {channels.map((channel) => (
+                    <li key={channel.label}>
+                      <ChannelRow {...channel} />
+                    </li>
+                  ))}
+                  <li>
+                    <Link
+                      to="/peta"
+                      className="group flex items-center gap-4 px-5 py-4 transition-colors hover:bg-cream/60 sm:px-6"
+                    >
+                      <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-flame/10 text-flame">
+                        <MapPin className="size-[18px]" />
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-[10px] font-bold uppercase tracking-[0.16em] text-ink/60">
+                          Lokasi
+                        </span>
+                        <span className="mt-0.5 block truncate text-sm font-semibold text-ink">
+                          Lihat alamat & petunjuk arah
+                        </span>
+                      </span>
+                      <ArrowUpRight className={arrowClass} />
+                    </Link>
+                  </li>
+                </ul>
+              </Reveal>
+
+              <Reveal delay={0.12}>
+                <div className="overflow-hidden rounded-[1.6rem] border border-ink/8 bg-white">
+                  <div className="flex items-center gap-3 border-b border-ink/8 px-5 py-4 sm:px-6">
+                    <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-flame/10 text-flame">
+                      <Clock className="size-[18px]" />
+                    </span>
+                    <div>
+                      <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-ink/60">
+                        Jam Operasional
+                      </p>
+                      <p className="text-sm font-semibold text-ink">
+                        Buka setiap hari
+                      </p>
+                    </div>
+                  </div>
+                  <dl className="divide-y divide-ink/8">
+                    {site.hours.map((item) => (
+                      <div
+                        key={item.day}
+                        className="flex items-center justify-between gap-4 px-5 py-3 text-[13px] sm:px-6"
+                      >
+                        <dt className="text-muted">{item.day}</dt>
+                        <dd className="font-semibold text-ink">{item.time}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
               </Reveal>
             </div>
 
-            <Reveal delay={0.2}>
-              <div className="mt-5 rounded-[1.2rem] border border-ink/8 bg-white p-5">
-                <div className="flex items-center gap-3">
-                  <span className="grid size-9 place-items-center rounded-lg bg-flame/10 text-flame">
-                    <Clock className="size-4" />
-                  </span>
-                  <div>
-                    <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-ink/40">
-                      Jam Operasional
-                    </p>
-                    <p className="text-sm font-semibold text-ink">
-                      Buka setiap hari
-                    </p>
-                  </div>
-                </div>
-                <dl className="mt-4 divide-y divide-ink/8">
-                  {site.hours.map((item) => (
-                    <div
-                      key={item.day}
-                      className="flex items-center justify-between gap-4 py-2 text-[13px]"
-                    >
-                      <dt className="text-muted">{item.day}</dt>
-                      <dd className="font-semibold text-ink">{item.time}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
+            <Reveal delay={0.1}>
+              <ContactForm />
             </Reveal>
-
-            <p className="mt-5 text-[11px] leading-relaxed text-muted">
-              Catatan: nomor telepon, email, dan akun sosial pada halaman ini
-              adalah placeholder. Sesuaikan melalui{' '}
-              <code className="rounded bg-ink/5 px-1.5 py-0.5 text-[10px]">
-                src/data/site.js
-              </code>
-              .
-            </p>
           </div>
-
-          <Reveal delay={0.12}>
-            <ContactForm />
-          </Reveal>
         </div>
       </section>
     </>

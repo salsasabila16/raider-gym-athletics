@@ -70,7 +70,7 @@ export function Navbar() {
                   <>
                     {link.label}
                     <span
-                      className={`absolute -bottom-0.5 left-0 h-[2px] w-full origin-left rounded-full bg-flame transition-transform duration-300 ${
+                      className={`absolute -bottom-0.5 left-0 h-[2px] w-full origin-left rounded-full bg-white transition-transform duration-300 ${
                         isActive
                           ? 'scale-x-100'
                           : 'scale-x-0 group-hover:scale-x-100'
@@ -117,7 +117,7 @@ export function Navbar() {
             className="fixed inset-0 z-40 flex flex-col bg-ink pt-[72px] lg:hidden"
           >
             <div className="container-x flex flex-1 flex-col overflow-y-auto pt-8 pb-10">
-              <p className="eyebrow text-flame">Menu</p>
+              <p className="eyebrow text-white">Menu</p>
               <nav
                 aria-label="Navigasi mobile"
                 className="mt-4 flex flex-col divide-y divide-white/10 border-y border-white/10"
@@ -130,12 +130,12 @@ export function Navbar() {
                     onClick={() => setOpen(false)}
                     className={({ isActive }) =>
                       `flex items-center justify-between py-4 transition-colors ${
-                        isActive ? 'text-flame' : 'text-white hover:text-flame'
+                        isActive ? 'text-white' : 'text-white/60 hover:text-white'
                       }`
                     }
                   >
                     <span className="flex items-baseline gap-4">
-                      <span className="text-[10px] font-semibold tracking-[0.2em] text-white/35">
+                      <span className="text-[10px] font-semibold tracking-[0.2em] text-white/60">
                         0{index + 1}
                       </span>
                       <span className="text-2xl font-bold tracking-tight">
@@ -147,13 +147,13 @@ export function Navbar() {
                 ))}
               </nav>
 
-              <div className="mt-8 space-y-4 text-sm text-white/55">
+              <div className="mt-8 space-y-4 text-sm text-white/70">
                 <div className="flex items-center gap-3">
-                  <MapPin className="size-4 shrink-0 text-flame" />
+                  <MapPin className="size-4 shrink-0 text-white" />
                   <span>{site.address}</span>
                 </div>
                 <div className="flex items-center gap-3">
-                  <Clock className="size-4 shrink-0 text-flame" />
+                  <Clock className="size-4 shrink-0 text-white" />
                   <span>{site.hours[0].day}, {site.hours[0].time}</span>
                 </div>
                 <a
@@ -162,7 +162,7 @@ export function Navbar() {
                   rel="noreferrer"
                   className="flex items-center gap-3 transition-colors hover:text-white"
                 >
-                  <AtSign className="size-4 shrink-0 text-flame" />
+                  <AtSign className="size-4 shrink-0 text-white" />
                   <span>{site.instagramHandle}</span>
                 </a>
               </div>

@@ -26,7 +26,6 @@ export function Memberships() {
         <Reveal>
           <SectionHeading
             align="center"
-            eyebrow="Membership"
             title="Pilih ritme latihanmu."
             description="Tidak semua orang butuh paket yang sama. Mulai dari kunjungan singkat, rutinitas bulanan, sampai komitmen setahun penuh."
           />
@@ -38,7 +37,7 @@ export function Memberships() {
               <div
                 className={`relative flex h-full flex-col rounded-[1.6rem] border p-6 transition-transform duration-300 sm:p-7 ${
                   plan.highlighted
-                    ? 'border-flame bg-flame text-ink shadow-[0_30px_70px_-40px_rgba(198,255,0,0.9)] lg:-translate-y-3'
+                    ? 'border-flame bg-flame text-white shadow-[0_30px_70px_-40px_rgba(20,83,45,0.45)] lg:-translate-y-3'
                     : 'border-white/10 bg-white/[0.03] text-white hover:-translate-y-1 hover:border-white/20'
                 }`}
               >
@@ -50,7 +49,7 @@ export function Memberships() {
 
                 <p
                   className={`text-[11px] font-bold uppercase tracking-[0.22em] ${
-                    plan.highlighted ? 'text-ink/60' : 'text-flame'
+                    plan.highlighted ? 'text-white/70' : 'text-flame-soft'
                   }`}
                 >
                   Paket {plan.name}
@@ -59,7 +58,7 @@ export function Memberships() {
                 <div className="mt-6 flex items-end gap-1.5">
                   <span
                     className={`mb-1.5 text-sm font-semibold ${
-                      plan.highlighted ? 'text-ink/60' : 'text-white/50'
+                      plan.highlighted ? 'text-white/70' : 'text-white/70'
                     }`}
                   >
                     Rp
@@ -69,7 +68,7 @@ export function Memberships() {
                   </span>
                   <span
                     className={`mb-1.5 text-xs font-medium ${
-                      plan.highlighted ? 'text-ink/60' : 'text-white/45'
+                      plan.highlighted ? 'text-white/70' : 'text-white/70'
                     }`}
                   >
                     {plan.period}
@@ -78,7 +77,7 @@ export function Memberships() {
 
                 <p
                   className={`mt-2 text-sm ${
-                    plan.highlighted ? 'text-ink/70' : 'text-white/55'
+                    plan.highlighted ? 'text-white/85' : 'text-white/70'
                   }`}
                 >
                   {plan.description}
@@ -86,7 +85,7 @@ export function Memberships() {
 
                 <div
                   className={`my-6 h-px w-full ${
-                    plan.highlighted ? 'bg-ink/15' : 'bg-white/10'
+                    plan.highlighted ? 'bg-white/20' : 'bg-white/10'
                   }`}
                 />
 
@@ -95,14 +94,14 @@ export function Memberships() {
                     <li
                       key={feature}
                       className={`flex items-start gap-2.5 text-[13.5px] leading-snug ${
-                        plan.highlighted ? 'text-ink/80' : 'text-white/65'
+                        plan.highlighted ? 'text-white/85' : 'text-white/65'
                       }`}
                     >
                       <span
                         className={`mt-0.5 grid size-4 shrink-0 place-items-center rounded-full ${
                           plan.highlighted
-                            ? 'bg-ink/15 text-ink'
-                            : 'bg-flame/15 text-flame'
+                            ? 'bg-white/20 text-white'
+                            : 'bg-flame/15 text-flame-soft'
                         }`}
                       >
                         <Check className="size-2.5" strokeWidth={3} />
@@ -126,9 +125,9 @@ export function Memberships() {
         </div>
 
         <Reveal delay={0.1}>
-          <p className="mt-10 text-center text-xs leading-relaxed text-white/35">
-            Harga di atas adalah data contoh untuk keperluan demonstrasi.
-            Hubungi kami untuk paket, promo, dan ketentuan terbaru.
+          <p className="mt-10 text-center text-xs leading-relaxed text-white/60">
+            Harga dapat berubah sewaktu-waktu. Hubungi kami untuk info promo
+            dan ketentuan terbaru.
           </p>
         </Reveal>
       </div>

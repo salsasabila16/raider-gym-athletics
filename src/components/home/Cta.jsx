@@ -25,11 +25,10 @@ export function Cta() {
 
       <div className="container-x py-20 sm:py-24 lg:py-28">
         <Reveal className="mx-auto flex max-w-3xl flex-col items-center text-center">
-          <p className="eyebrow text-flame">Mulai hari ini</p>
           <h2 className="mt-5 text-[clamp(2.4rem,5.5vw,4.2rem)] font-extrabold uppercase leading-[0.95] tracking-[-0.04em] text-white">
             Waktunya mulai.
             <br />
-            <span className="text-flame">Jangan tunda lagi.</span>
+            <span className="text-flame-soft">Jangan tunda lagi.</span>
           </h2>
           <p className="mt-5 max-w-lg text-[15px] leading-relaxed text-white/60">
             Satu kunjungan bisa jadi awal perubahan besar. Hubungi kami untuk

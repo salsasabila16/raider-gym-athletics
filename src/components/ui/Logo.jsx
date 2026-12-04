@@ -10,7 +10,7 @@ export function Logo({ theme = 'light', className = '', onClick }) {
       aria-label="RAIDER Gym — kembali ke Beranda"
       className={`group inline-flex items-center gap-2.5 ${className}`}
     >
-      <span className="relative grid size-9 place-items-center overflow-hidden rounded-[10px] bg-flame text-ink shadow-[0_8px_20px_-10px_rgba(198,255,0,0.9)] transition-transform duration-300 group-hover:-rotate-6">
+      <span className="relative grid size-9 place-items-center overflow-hidden rounded-[10px] bg-flame text-white shadow-[0_8px_20px_-10px_rgba(20,83,45,0.5)] transition-transform duration-300 group-hover:-rotate-6">
         <svg
           viewBox="0 0 24 24"
           fill="none"
@@ -32,7 +32,11 @@ export function Logo({ theme = 'light', className = '', onClick }) {
         >
           RAIDER
         </span>
-        <span className="mt-1 text-[8px] font-semibold tracking-[0.34em] text-flame">
+        <span
+          className={`mt-1 text-[8px] font-semibold tracking-[0.34em] ${
+            isLight ? 'text-white/70' : 'text-flame'
+          }`}
+        >
           GYM
         </span>
       </span>

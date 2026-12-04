@@ -32,7 +32,7 @@ export function WhyChoose() {
               </div>
 
               <div className="absolute left-5 top-5 flex items-center gap-2 rounded-full bg-ink/80 px-4 py-2 text-[11px] font-semibold text-white backdrop-blur-md">
-                <Clock className="size-3.5 text-flame" />
+                <Clock className="size-3.5 text-flame-soft" />
                 Buka 7 hari seminggu
               </div>
             </div>
@@ -41,7 +41,6 @@ export function WhyChoose() {
           <div className="order-1 lg:order-2">
             <Reveal>
               <SectionHeading
-                eyebrow="Mengapa Raider"
                 title={
                   <>
                     Dibangun untuk latihan
@@ -58,7 +57,7 @@ export function WhyChoose() {
                 return (
                   <Reveal key={feature.title} delay={index * 0.06}>
                     <div className="group">
-                      <span className="grid size-11 place-items-center rounded-xl bg-flame/10 text-flame transition-colors duration-300 group-hover:bg-flame group-hover:text-ink">
+                      <span className="grid size-11 place-items-center rounded-xl bg-flame/10 text-flame transition-colors duration-300 group-hover:bg-flame group-hover:text-white">
                         <Icon className="size-5" strokeWidth={1.8} />
                       </span>
                       <h3 className="mt-4 text-[17px] font-bold text-ink">

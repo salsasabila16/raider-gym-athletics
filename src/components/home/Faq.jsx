@@ -21,13 +21,13 @@ export function Faq() {
 
             <Reveal delay={0.1}>
               <div className="mt-10 overflow-hidden rounded-[1.5rem] bg-ink p-6 text-white sm:p-7">
-                <span className="grid size-10 place-items-center rounded-xl bg-flame/15 text-flame">
+                <span className="grid size-10 place-items-center rounded-xl bg-flame/15 text-flame-soft">
                   <MessageCircle className="size-5" />
                 </span>
                 <p className="mt-4 text-lg font-bold leading-snug">
                   Masih ada yang ingin ditanyakan?
                 </p>
-                <p className="mt-2 text-sm leading-relaxed text-white/55">
+                <p className="mt-2 text-sm leading-relaxed text-white/70">
                   Tim RAIDER siap membantu memilih paket dan menjawab pertanyaan
                   seputar fasilitas.
                 </p>
@@ -35,7 +35,7 @@ export function Faq() {
                   href={`https://wa.me/${site.whatsapp}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-flame transition-colors hover:text-flame-soft"
+                  className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-flame-soft transition-colors hover:text-white"
                 >
                   Chat via WhatsApp
                   <ArrowUpRight className="size-4" />

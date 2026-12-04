@@ -30,15 +30,15 @@ export function PageHero({
       />
 
       <div className="container-x pb-16 pt-32 sm:pb-20 lg:pb-24 lg:pt-40">
-        <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/40">
+        <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/65">
           <Link to="/" className="transition-colors hover:text-white">
             Beranda
           </Link>
-          <span className="text-flame">/</span>
+          <span className="text-white/65">/</span>
           <span className="text-white/70">{crumb}</span>
         </div>
 
-        <p className="eyebrow mt-8 text-flame">{eyebrow}</p>
+        <p className="eyebrow mt-8 text-white">{eyebrow}</p>
 
         <h1 className="mt-4 max-w-4xl text-4xl font-extrabold leading-[0.98] text-white sm:text-6xl lg:text-7xl">
           {title}

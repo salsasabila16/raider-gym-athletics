@@ -75,7 +75,7 @@ export function Facilities() {
                   key={item}
                   className="flex items-center gap-3 text-sm text-white/70"
                 >
-                  <span className="grid size-5 shrink-0 place-items-center rounded-full bg-flame/15 text-flame">
+                  <span className="grid size-5 shrink-0 place-items-center rounded-full bg-flame/15 text-flame-soft">
                     <Check className="size-3" strokeWidth={3} />
                   </span>
                   {item}
@@ -83,7 +83,7 @@ export function Facilities() {
               ))}
             </ul>
 
-            <p className="mt-8 max-w-md text-xs leading-relaxed text-white/35">
+            <p className="mt-8 max-w-md text-xs leading-relaxed text-white/60">
               Ketersediaan fasilitas dapat berubah. Hubungi kami untuk
               memastikan kebutuhan spesifikmu sebelum berkunjung.
             </p>
@@ -108,8 +108,8 @@ export function Facilities() {
               />
               <div className="absolute left-4 top-4 flex items-center gap-2 rounded-full bg-ink/65 px-3.5 py-2 text-[10px] font-bold uppercase tracking-[0.18em] text-white backdrop-blur-md">
                 <span className="relative flex size-2">
-                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-flame opacity-70" />
-                  <span className="relative inline-flex size-2 rounded-full bg-flame" />
+                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-white opacity-70" />
+                  <span className="relative inline-flex size-2 rounded-full bg-white" />
                 </span>
                 Gym Tour
               </div>

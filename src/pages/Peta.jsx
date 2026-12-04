@@ -54,7 +54,7 @@ export function Peta() {
       <section className="bg-cream py-20 sm:py-24 lg:py-28">
         <div className="container-x grid gap-6 lg:grid-cols-[1.25fr_0.75fr]">
           <Reveal>
-            <div className="overflow-hidden rounded-[1.5rem] border border-ink/8 bg-white shadow-[0_24px_60px_-45px_rgba(32,26,26,0.5)]">
+            <div className="overflow-hidden rounded-[1.5rem] border border-ink/8 bg-white shadow-[0_24px_60px_-45px_rgba(0,0,0,0.5)]">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ink/8 px-5 py-4 sm:px-6">
                 <div className="flex items-center gap-3">
                   <span className="grid size-9 place-items-center rounded-lg bg-flame/10 text-flame">
@@ -69,7 +69,7 @@ export function Peta() {
                   href={site.mapLink}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-flame transition-colors hover:text-[#b2e600]"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-flame transition-colors hover:text-ink"
                 >
                   Buka aplikasi
                   <ArrowUpRight className="size-3.5" />
@@ -103,7 +103,7 @@ export function Peta() {
             <Reveal delay={0.06}>
               <div className="rounded-[1.5rem] bg-ink p-6 text-white sm:p-7">
                 <div className="flex items-center justify-between gap-4">
-                  <span className="grid size-10 place-items-center rounded-xl bg-flame/15 text-flame">
+                  <span className="grid size-10 place-items-center rounded-xl bg-flame/15 text-flame-soft">
                     <MapPin className="size-5" />
                   </span>
                   <span className="rounded-full border border-white/15 px-3 py-1 text-[9px] font-bold uppercase tracking-[0.16em] text-white/60">
@@ -116,14 +116,14 @@ export function Peta() {
                 <p className="mt-3 text-sm leading-relaxed text-white/55">
                   {site.landmark}
                 </p>
-                <p className="mt-4 border-t border-white/10 pt-4 text-[11px] leading-relaxed text-white/35">
+                <p className="mt-4 border-t border-white/10 pt-4 text-[11px] leading-relaxed text-white/60">
                   {site.addressNote}
                 </p>
                 <a
                   href={site.mapLink}
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-flame transition-colors hover:text-flame-soft"
+                  className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-flame-soft transition-colors hover:text-white"
                 >
                   Lihat rute
                   <ExternalLink className="size-3.5" />
@@ -138,7 +138,7 @@ export function Peta() {
                     <Clock className="size-5" />
                   </span>
                   <div>
-                    <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-ink/40">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-ink/60">
                       Jam Operasional
                     </p>
                     <p className="text-sm font-semibold text-ink">
@@ -163,7 +163,7 @@ export function Peta() {
             <Reveal delay={0.18}>
               <div className="flex flex-col gap-3 rounded-[1.5rem] border border-ink/8 bg-white p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7">
                 <div>
-                  <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-ink/40">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-ink/60">
                     Masih ragu arahnya?
                   </p>
                   <p className="mt-1 text-sm font-semibold text-ink">
@@ -174,7 +174,7 @@ export function Peta() {
                   href={`https://wa.me/${site.whatsapp}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-flame px-5 py-2.5 text-xs font-semibold text-ink transition-colors hover:bg-[#b2e600]"
+                  className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-flame px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-ink"
                 >
                   <MessageCircle className="size-3.5" />
                   WhatsApp
@@ -233,7 +233,7 @@ export function Peta() {
                     <Phone className="size-4" />
                   </span>
                   <div>
-                    <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-ink/40">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-ink/60">
                       Butuh bantuan?
                     </p>
                     <p className="text-sm font-semibold text-ink">
@@ -288,7 +288,7 @@ export function Peta() {
                   key={tip}
                   className="flex items-start gap-3 rounded-[1.1rem] border border-white/10 bg-white/[0.04] p-4 text-[13px] leading-relaxed text-white/70"
                 >
-                  <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-flame/15 text-flame">
+                  <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-flame/15 text-flame-soft">
                     <Check className="size-3" strokeWidth={3} />
                   </span>
                   {tip}

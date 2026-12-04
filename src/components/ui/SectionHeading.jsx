@@ -18,11 +18,13 @@ export function SectionHeading({
       className={`flex w-full flex-col gap-6 ${align === 'center' ? 'mx-auto max-w-3xl' : 'md:flex-row md:items-end md:justify-between'} ${className}`}
     >
       <div className={`flex max-w-2xl flex-col gap-4 ${alignment}`}>
-        <span
-          className={`eyebrow ${isDark ? 'text-flame' : 'text-flame'}`}
-        >
-          {eyebrow}
-        </span>
+        {eyebrow ? (
+          <span
+            className={`eyebrow ${isDark ? 'text-flame-soft' : 'text-flame'}`}
+          >
+            {eyebrow}
+          </span>
+        ) : null}
         <h2
           className={`text-3xl font-extrabold leading-[1.05] sm:text-4xl lg:text-[2.9rem] ${
             isDark ? 'text-white' : 'text-ink'
