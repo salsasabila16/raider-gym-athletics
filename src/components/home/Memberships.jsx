@@ -25,6 +25,7 @@ export function Memberships() {
       <div className="container-x">
         <Reveal>
           <SectionHeading
+            theme="dark"
             align="center"
             title="Pilih ritme latihanmu."
             description="Tidak semua orang butuh paket yang sama. Mulai dari kunjungan singkat, rutinitas bulanan, sampai komitmen setahun penuh."

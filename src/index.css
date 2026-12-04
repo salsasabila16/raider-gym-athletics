@@ -108,14 +108,6 @@
     letter-spacing: 0.22em;
     text-transform: uppercase;
   }
-
-  .eyebrow::before {
-    content: '';
-    width: 1.75rem;
-    height: 1px;
-    background-color: currentColor;
-    opacity: 0.75;
-  }
 }
 
 @layer utilities {

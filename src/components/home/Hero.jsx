@@ -24,7 +24,7 @@ export function Hero() {
   }
 
   return (
-    <section className="relative isolate flex min-h-[92svh] flex-col justify-end overflow-hidden bg-ink">
+    <section className="relative isolate flex min-h-svh flex-col justify-end overflow-hidden bg-ink">
       <img
         src={images.exterior}
         alt="Tampak depan RAIDER Gym pada sore hari"
@@ -56,7 +56,7 @@ export function Hero() {
 
           <motion.h1
             variants={item}
-            className="mt-6 text-[clamp(2.9rem,7.4vw,6rem)] font-extrabold uppercase leading-[0.9] tracking-[-0.045em] text-white"
+            className="mt-6 text-[clamp(2.2rem,4.8vw,3.9rem)] font-extrabold uppercase leading-[0.95] tracking-[-0.04em] text-white"
           >
             Bangun versi
             <br />

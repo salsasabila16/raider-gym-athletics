@@ -9,7 +9,7 @@ export function PageHero({
   children,
 }) {
   return (
-    <section className="relative isolate overflow-hidden bg-ink">
+    <section className="relative isolate flex min-h-svh flex-col justify-end overflow-hidden bg-ink">
       <img
         src={image}
         alt=""
@@ -29,7 +29,7 @@ export function PageHero({
         className="absolute -left-20 top-1/3 -z-10 size-[26rem] rounded-full bg-flame/15 blur-[130px]"
       />
 
-      <div className="container-x pb-16 pt-32 sm:pb-20 lg:pb-24 lg:pt-40">
+      <div className="container-x w-full pb-16 pt-32 sm:pb-20 lg:pb-24 lg:pt-40">
         <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/65">
           <Link to="/" className="transition-colors hover:text-white">
             Beranda

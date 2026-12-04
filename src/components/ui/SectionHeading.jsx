@@ -3,7 +3,7 @@ export function SectionHeading({
   title,
   description,
   align = 'left',
-  theme = 'dark',
+  theme = 'light',
   className = '',
   action,
 }) {
@@ -35,7 +35,7 @@ export function SectionHeading({
         {description ? (
           <p
             className={`max-w-xl text-[15px] leading-relaxed ${
-              isDark ? 'text-white/60' : 'text-muted'
+              isDark ? 'text-white/60' : 'text-ink'
             }`}
           >
             {description}
