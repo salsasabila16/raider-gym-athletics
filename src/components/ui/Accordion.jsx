@@ -2,11 +2,13 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Plus } from 'lucide-react'
 import { useState } from 'react'
 
-export function Accordion({ items, defaultOpen = 0 }) {
+export function Accordion({ items, defaultOpen = 0, flush = false, className = '' }) {
   const [openIndex, setOpenIndex] = useState(defaultOpen)
 
   return (
-    <div className="divide-y divide-ink/10 border-y border-ink/10">
+    <div
+      className={`divide-y divide-ink/10 ${flush ? '' : 'border-y border-ink/10'} ${className}`}
+    >
       {items.map((item, index) => {
         const isOpen = openIndex === index
         const panelId = `faq-panel-${index}`

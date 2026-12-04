@@ -9,8 +9,8 @@ export function Faq() {
   return (
     <section className="bg-white py-20 sm:py-24 lg:py-28">
       <div className="container-x">
-        <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
-          <div>
+        <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-stretch lg:gap-16">
+          <div className="flex flex-col">
             <Reveal>
               <SectionHeading
                 eyebrow="FAQ"
@@ -19,8 +19,8 @@ export function Faq() {
               />
             </Reveal>
 
-            <Reveal delay={0.1}>
-              <div className="mt-10 overflow-hidden rounded-[1.5rem] bg-ink p-6 text-white sm:p-7">
+            <Reveal delay={0.1} className="mt-10 flex flex-1 flex-col lg:mt-8">
+              <div className="mt-auto overflow-hidden rounded-[1.5rem] bg-ink p-6 text-white sm:p-7">
                 <span className="grid size-10 place-items-center rounded-xl bg-flame/15 text-flame-soft">
                   <MessageCircle className="size-5" />
                 </span>
@@ -44,8 +44,10 @@ export function Faq() {
             </Reveal>
           </div>
 
-          <Reveal delay={0.12}>
-            <Accordion items={faqs} />
+          <Reveal delay={0.12} className="h-full">
+            <div className="h-full rounded-[1.5rem] border border-ink/10 bg-cream/60 p-2 sm:p-3">
+              <Accordion items={faqs} flush className="px-4 sm:px-5" />
+            </div>
           </Reveal>
         </div>
       </div>

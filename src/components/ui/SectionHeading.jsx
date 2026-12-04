@@ -26,7 +26,7 @@ export function SectionHeading({
           </span>
         ) : null}
         <h2
-          className={`text-3xl font-extrabold leading-[1.05] sm:text-4xl lg:text-[2.9rem] ${
+          className={`text-balance text-3xl font-extrabold leading-[1.05] sm:text-4xl lg:text-[2.9rem] ${
             isDark ? 'text-white' : 'text-ink'
           }`}
         >

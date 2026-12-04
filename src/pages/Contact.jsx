@@ -177,40 +177,43 @@ export function Contact() {
                 </ul>
               </Reveal>
 
-              <Reveal delay={0.12}>
-                <div className="overflow-hidden rounded-[1.6rem] border border-ink/8 bg-white">
-                  <div className="flex items-center gap-3 border-b border-ink/8 px-5 py-4 sm:px-6">
-                    <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-flame/10 text-flame">
-                      <Clock className="size-[18px]" />
-                    </span>
-                    <div>
-                      <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-ink/60">
-                        Jam Operasional
-                      </p>
-                      <p className="text-sm font-semibold text-ink">
-                        Buka setiap hari
-                      </p>
-                    </div>
-                  </div>
-                  <dl className="divide-y divide-ink/8">
-                    {site.hours.map((item) => (
-                      <div
-                        key={item.day}
-                        className="flex items-center justify-between gap-4 px-5 py-3 text-[13px] sm:px-6"
-                      >
-                        <dt className="text-muted">{item.day}</dt>
-                        <dd className="font-semibold text-ink">{item.time}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                </div>
-              </Reveal>
             </div>
 
             <Reveal delay={0.1}>
               <ContactForm />
             </Reveal>
           </div>
+
+          <Reveal delay={0.12}>
+            <div className="mt-6 overflow-hidden rounded-[1.6rem] border border-ink/8 bg-white lg:mt-8">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ink/8 px-5 py-4 sm:px-6">
+                <div className="flex items-center gap-3">
+                  <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-flame/10 text-flame">
+                    <Clock className="size-[18px]" />
+                  </span>
+                  <div>
+                    <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-ink/60">
+                      Jam Operasional
+                    </p>
+                    <p className="text-sm font-semibold text-ink">
+                      Buka setiap hari
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <dl className="grid gap-x-8 px-5 sm:grid-cols-2 sm:px-6">
+                {site.hours.map((item) => (
+                  <div
+                    key={item.day}
+                    className="flex items-center justify-between gap-4 border-b border-ink/8 py-3 text-[13px] last:border-b-0 sm:[&:nth-last-child(-n+2)]:border-b-0"
+                  >
+                    <dt className="text-muted">{item.day}</dt>
+                    <dd className="font-semibold text-ink">{item.time}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </Reveal>
         </div>
       </section>
     </>

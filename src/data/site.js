@@ -305,8 +305,6 @@ export const locationDetails = {
     'Hubungi WhatsApp sebelum datang jika ingin dijadwalkan tur singkat.',
     'Jam operasional dapat berubah pada hari libur nasional.',
   ],
-  note:
-    'Alamat, koordinat, dan petunjuk arah pada halaman ini masih berupa placeholder. Perbarui melalui src/data/site.js setelah lokasi resmi ditetapkan.',
 }
 
 export const aboutStory = {

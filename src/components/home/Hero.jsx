@@ -1,7 +1,7 @@
 import { motion, useReducedMotion } from 'framer-motion'
-import { ArrowDownRight, ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 
-import { images, stats } from '../../data/site'
+import { images } from '../../data/site'
 import { Button } from '../ui/Button'
 
 export function Hero() {
@@ -24,7 +24,7 @@ export function Hero() {
   }
 
   return (
-    <section className="relative isolate flex min-h-svh flex-col justify-end overflow-hidden bg-ink">
+    <section className="relative isolate flex min-h-svh flex-col justify-center overflow-hidden bg-ink">
       <img
         src={images.exterior}
         alt="Tampak depan RAIDER Gym pada sore hari"
@@ -32,77 +32,46 @@ export function Hero() {
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-20 bg-gradient-to-r from-ink via-ink/85 to-ink/30"
+        className="absolute inset-0 -z-20 bg-ink/65"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-20 bg-gradient-to-t from-ink via-transparent to-ink/60"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute -left-32 top-1/4 -z-10 size-[34rem] rounded-full bg-flame/15 blur-[160px]"
+        className="absolute inset-0 -z-20 bg-gradient-to-t from-ink via-ink/20 to-ink/80"
       />
 
-      <div className="container-x relative w-full pb-10 pt-32 lg:pb-14">
+      <div className="container-x relative w-full py-24">
         <motion.div
           variants={container}
           initial={shouldReduceMotion ? false : 'hidden'}
           animate={shouldReduceMotion ? undefined : 'show'}
-          className="max-w-3xl"
+          className="mx-auto flex max-w-3xl flex-col items-center text-center"
         >
-          <motion.p variants={item} className="eyebrow text-white">
-            RAIDER GYM · FITNESS CLUB
+          <motion.p variants={item} className="eyebrow text-[0.8rem] text-white">
+            RAIDER GYM · CLUB
           </motion.p>
 
           <motion.h1
             variants={item}
-            className="mt-6 text-[clamp(2.2rem,4.8vw,3.9rem)] font-extrabold uppercase leading-[0.95] tracking-[-0.04em] text-white"
+            className="mt-6 max-w-[18ch] text-balance text-[clamp(2.1rem,4.8vw,3.9rem)] font-extrabold uppercase leading-[0.95] tracking-[-0.04em] text-white"
           >
-            Bangun versi
-            <br />
-            <span className="text-flame-soft">terkuat</span> dirimu.
+            Bangun Versi Terkuat Dirimu
           </motion.h1>
 
           <motion.p
             variants={item}
-            className="mt-6 max-w-xl text-[15px] leading-relaxed text-white/65 sm:text-base"
+            className="mt-7 max-w-[700px] text-balance text-base leading-relaxed text-white/65 sm:text-[17px] sm:leading-[1.75]"
           >
             Peralatan lengkap, ruang latihan yang nyaman, dan komunitas yang
             mendukung—semua dalam satu gym lokal. Mulai dari level mana pun,
             hari ini.
           </motion.p>
 
-          <motion.div
-            variants={item}
-            className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center"
-          >
+          <motion.div variants={item} className="mt-9">
             <Button to="/contact" size="lg">
               Gabung Sekarang
               <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Button>
-            <Button to="/facilities" variant="outline" size="lg">
-              Jelajahi Gym
-              <ArrowDownRight className="size-4 transition-transform duration-300 group-hover:translate-y-0.5" />
-            </Button>
           </motion.div>
-        </motion.div>
-
-        <motion.div
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
-          animate={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-14 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-white/15 pt-7 sm:grid-cols-4 lg:mt-20"
-        >
-          {stats.map((stat) => (
-            <div key={stat.label}>
-              <p className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
-                {stat.value}
-              </p>
-              <p className="mt-1 text-[11px] uppercase tracking-[0.14em] text-white/65">
-                {stat.label}
-              </p>
-            </div>
-          ))}
         </motion.div>
       </div>
     </section>

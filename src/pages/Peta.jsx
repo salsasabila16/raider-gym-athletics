@@ -27,8 +27,7 @@ export function Peta() {
         crumb="Peta"
         title={
           <>
-            Temukan
-            <br className="hidden sm:block" /> RAIDER.
+            Temukan Raider
           </>
         }
         description="Lokasi gym, patokan sekitar, dan petunjuk arah dalam satu halaman. Buka peta untuk mendapatkan rute paling akurat dari tempat Anda."
@@ -159,28 +158,6 @@ export function Peta() {
                 </dl>
               </div>
             </Reveal>
-
-            <Reveal delay={0.18}>
-              <div className="flex flex-col gap-3 rounded-[1.5rem] border border-ink/8 bg-white p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7">
-                <div>
-                  <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-ink/60">
-                    Masih ragu arahnya?
-                  </p>
-                  <p className="mt-1 text-sm font-semibold text-ink">
-                    Tim kami siap memandu.
-                  </p>
-                </div>
-                <a
-                  href={`https://wa.me/${site.whatsapp}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-flame px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-ink"
-                >
-                  <MessageCircle className="size-3.5" />
-                  WhatsApp
-                </a>
-              </div>
-            </Reveal>
           </div>
         </div>
       </section>
@@ -233,12 +210,6 @@ export function Peta() {
                     <Phone className="size-4" />
                   </span>
                   <div>
-                    <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-ink/60">
-                      Butuh bantuan?
-                    </p>
-                    <p className="text-sm font-semibold text-ink">
-                      {site.whatsappDisplay}
-                    </p>
                   </div>
                 </div>
                 <p className="mt-4 text-xs leading-relaxed text-muted">

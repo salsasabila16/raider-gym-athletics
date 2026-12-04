@@ -6,7 +6,7 @@ import { Logo } from '../ui/Logo'
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-ink text-white">
+    <footer className="relative overflow-hidden border-t border-white/10 bg-ink text-white">
       <div className="container-x relative z-10 grid gap-12 py-16 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr] lg:py-20">
         <div className="max-w-sm">
           <Logo />

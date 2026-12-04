@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 
 const variants = {
   primary:
-    'bg-flame text-white shadow-[0_14px_34px_-16px_rgba(20,83,45,0.5)] hover:bg-ink',
+    'bg-flame text-white shadow-[0_14px_34px_-16px_rgba(20,83,45,0.5)] hover:bg-[#1a6b3a] hover:shadow-[0_18px_40px_-18px_rgba(20,83,45,0.7)]',
   secondary: 'bg-white text-ink hover:bg-cream',
   outline:
     'border border-white/25 bg-transparent text-white hover:border-white/60 hover:bg-white/5',
