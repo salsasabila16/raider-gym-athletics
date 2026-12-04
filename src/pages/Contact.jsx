@@ -47,7 +47,7 @@ function ChannelRow({ icon: Icon, label, value, href, external }) {
     <a
       href={href}
       {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}
-      className="group flex items-center gap-4 px-5 py-4 transition-colors hover:bg-cream/60 sm:px-6"
+      className="group flex flex-1 items-center gap-4 px-5 py-4 transition-colors hover:bg-cream/60 sm:px-6"
     >
       <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-flame/10 text-flame">
         <Icon className="size-[18px]" />
@@ -109,7 +109,7 @@ export function Contact() {
             />
           </Reveal>
 
-          <div className="mt-12 grid items-start gap-6 lg:mt-14 lg:grid-cols-[0.92fr_1.08fr] lg:gap-8">
+          <div className="mt-12 grid gap-6 lg:mt-14 lg:grid-cols-[0.92fr_1.08fr] lg:items-stretch lg:gap-8">
             <div className="flex flex-col gap-5">
               <Reveal delay={0.04}>
                 <div className="relative overflow-hidden rounded-[1.6rem] bg-ink p-6 text-white sm:p-7">
@@ -139,7 +139,7 @@ export function Contact() {
                       href={`https://wa.me/${site.whatsapp}`}
                       target="_blank"
                       rel="noreferrer"
-                      className="mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-flame px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-ink"
+                      className="mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-flame px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1a6b3a]"
                     >
                       Mulai chat
                       <ArrowUpRight className="size-4" />
@@ -149,16 +149,16 @@ export function Contact() {
               </Reveal>
 
               <Reveal delay={0.08}>
-                <ul className="divide-y divide-ink/8 overflow-hidden rounded-[1.6rem] border border-ink/8 bg-white">
+                <ul className="flex flex-1 flex-col divide-y divide-ink/8 overflow-hidden rounded-[1.6rem] border border-ink/8 bg-white">
                   {channels.map((channel) => (
-                    <li key={channel.label}>
+                    <li key={channel.label} className="flex flex-1">
                       <ChannelRow {...channel} />
                     </li>
                   ))}
-                  <li>
+                  <li className="flex flex-1">
                     <Link
                       to="/peta"
-                      className="group flex items-center gap-4 px-5 py-4 transition-colors hover:bg-cream/60 sm:px-6"
+                      className="group flex flex-1 items-center gap-4 px-5 py-4 transition-colors hover:bg-cream/60 sm:px-6"
                     >
                       <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-flame/10 text-flame">
                         <MapPin className="size-[18px]" />
@@ -179,36 +179,36 @@ export function Contact() {
 
             </div>
 
-            <Reveal delay={0.1}>
+            <Reveal delay={0.1} className="h-full">
               <ContactForm />
             </Reveal>
           </div>
 
-          <Reveal delay={0.12}>
-            <div className="mt-6 overflow-hidden rounded-[1.6rem] border border-ink/8 bg-white lg:mt-8">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ink/8 px-5 py-4 sm:px-6">
-                <div className="flex items-center gap-3">
-                  <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-flame/10 text-flame">
-                    <Clock className="size-[18px]" />
-                  </span>
-                  <div>
-                    <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-ink/60">
-                      Jam Operasional
-                    </p>
-                    <p className="text-sm font-semibold text-ink">
-                      Buka setiap hari
-                    </p>
-                  </div>
+                    <Reveal delay={0.12}>
+            <div className="mt-6 flex flex-col gap-6 rounded-[1.6rem] border border-ink/8 bg-white px-5 py-5 sm:px-6 lg:mt-8 lg:flex-row lg:items-center lg:gap-10 lg:px-8 lg:py-6">
+              <div className="flex shrink-0 items-center gap-3">
+                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-flame/10 text-flame">
+                  <Clock className="size-[18px]" />
+                </span>
+                <div>
+                  <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-ink/60">
+                    Jam Operasional
+                  </p>
+                  <p className="text-sm font-semibold text-ink">
+                    Buka setiap hari
+                  </p>
                 </div>
               </div>
-              <dl className="grid gap-x-8 px-5 sm:grid-cols-2 sm:px-6">
-                {site.hours.map((item) => (
+              <dl className="grid flex-1 gap-x-8 gap-y-3 sm:grid-cols-3">
+                {site.hours.map((item, index) => (
                   <div
                     key={item.day}
-                    className="flex items-center justify-between gap-4 border-b border-ink/8 py-3 text-[13px] last:border-b-0 sm:[&:nth-last-child(-n+2)]:border-b-0"
+                    className={`flex items-baseline justify-between gap-4 border-b border-ink/8 pb-3 sm:flex-col sm:items-start sm:gap-1 sm:border-b-0 sm:pb-0 ${
+                      index > 0 ? 'sm:border-l sm:border-ink/8 sm:pl-6' : ''
+                    }`}
                   >
-                    <dt className="text-muted">{item.day}</dt>
-                    <dd className="font-semibold text-ink">{item.time}</dd>
+                    <dt className="text-[12px] text-muted">{item.day}</dt>
+                    <dd className="text-sm font-semibold text-ink">{item.time}</dd>
                   </div>
                 ))}
               </dl>

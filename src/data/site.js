@@ -59,10 +59,10 @@ export const site = {
   instagramHandle: '@raidergym',
   instagramUrl: 'https://instagram.com/raidergym',
 
-  address: 'Jl. Contoh Raya No. 00, Kota Anda',
+  address: 'Lokasi RAIDER Gym',
   addressNote:
-    'Alamat contoh — perbarui dengan lokasi asli RAIDER Gym di src/data/site.js.',
-  landmark: 'Patokan: gerbang Yonif R 323 / Buaya Putih Kostrad',
+    'Jl. Batalyon No.323, Purwaharja, Kec. Purwaharja, Kota Banjar, Jawa Barat 46331, Indonesia',
+  landmark: 'Patokan: Gerbang Yonif R 323 / Buaya Putih Kostrad',
   mapQuery: 'YONIF R 323 Buaya Putih Kostrad',
   mapEmbedUrl: `https://www.google.com/maps?q=${mapQuery}&z=16&output=embed`,
   mapLink: `https://www.google.com/maps/search/?api=1&query=${mapQuery}`,
@@ -71,7 +71,6 @@ export const site = {
     { day: 'Senin – Jumat', time: '06.00 – 22.00' },
     { day: 'Sabtu', time: '06.00 – 21.00' },
     { day: 'Minggu', time: '07.00 – 20.00' },
-    { day: 'Hari libur nasional', time: '08.00 – 20.00' },
   ],
 }
 

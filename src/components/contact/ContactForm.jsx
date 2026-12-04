@@ -143,7 +143,7 @@ export function ContactForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="rounded-[1.6rem] border border-ink/8 bg-white p-6 shadow-[0_24px_60px_-45px_rgba(0,0,0,0.5)] sm:p-8"
+      className="flex h-full flex-col rounded-[1.6rem] border border-ink/8 bg-white p-6 shadow-[0_24px_60px_-45px_rgba(0,0,0,0.5)] sm:p-8"
     >
       <div className="flex items-start gap-3">
         <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-flame/10 text-flame">
@@ -296,7 +296,7 @@ export function ContactForm() {
         </div>
       </div>
 
-      <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mt-auto flex flex-col gap-4 pt-6 sm:flex-row sm:items-center sm:justify-between">
         <button
           type="submit"
           disabled={status === 'submitting'}

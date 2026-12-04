@@ -7,7 +7,6 @@ import {
   MapPin,
   MessageCircle,
   Navigation,
-  Phone,
 } from 'lucide-react'
 
 import { Button } from '../components/ui/Button'
@@ -51,7 +50,7 @@ export function Peta() {
       </PageHero>
 
       <section className="bg-cream py-20 sm:py-24 lg:py-28">
-        <div className="container-x grid gap-6 lg:grid-cols-[1.25fr_0.75fr]">
+        <div className="container-x grid gap-6 lg:grid-cols-[1.25fr_0.75fr] lg:items-stretch">
           <Reveal>
             <div className="overflow-hidden rounded-[1.5rem] border border-ink/8 bg-white shadow-[0_24px_60px_-45px_rgba(0,0,0,0.5)]">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ink/8 px-5 py-4 sm:px-6">
@@ -130,8 +129,8 @@ export function Peta() {
               </div>
             </Reveal>
 
-            <Reveal delay={0.12}>
-              <div className="rounded-[1.5rem] border border-ink/8 bg-white p-6 sm:p-7">
+            <Reveal delay={0.12} className="flex-1">
+              <div className="flex h-full flex-col rounded-[1.5rem] border border-ink/8 bg-white p-6 sm:p-7">
                 <div className="flex items-center gap-3">
                   <span className="grid size-10 place-items-center rounded-xl bg-flame/10 text-flame">
                     <Clock className="size-5" />
@@ -145,7 +144,7 @@ export function Peta() {
                     </p>
                   </div>
                 </div>
-                <dl className="mt-4 divide-y divide-ink/8">
+                <dl className="mt-4 flex flex-1 flex-col justify-between divide-y divide-ink/8">
                   {site.hours.map((item) => (
                     <div
                       key={item.day}
@@ -163,19 +162,19 @@ export function Peta() {
       </section>
 
       <section className="bg-white py-20 sm:py-24 lg:py-28">
-        <div className="container-x grid items-start gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
-          <div>
-            <Reveal>
-              <SectionHeading
-                eyebrow="Petunjuk Arah"
-                title="Cara sampai ke RAIDER."
-                description="Ikuti langkah sederhana berikut. Untuk rute paling akurat, selalu mulai dari Google Maps karena titik awal Anda bisa berbeda-beda."
-              />
-            </Reveal>
+        <div className="container-x">
+          <Reveal>
+            <SectionHeading
+              eyebrow="Petunjuk Arah"
+              title="Cara sampai ke RAIDER."
+              description="Ikuti langkah sederhana berikut. Untuk rute paling akurat, selalu mulai dari Google Maps karena titik awal Anda bisa berbeda-beda."
+            />
+          </Reveal>
 
-            <div className="mt-10 grid gap-5 sm:grid-cols-2">
+          <div className="mt-10 grid gap-5 lg:mt-12 lg:grid-cols-2 lg:items-stretch">
+            <div className="grid gap-5 sm:grid-cols-2">
               {locationDetails.directions.map((step, index) => (
-                <Reveal key={step.title} delay={index * 0.06}>
+                <Reveal key={step.title} delay={index * 0.06} className="h-full">
                   <div className="group flex h-full flex-col rounded-[1.2rem] border border-ink/8 bg-cream/50 p-5 transition-colors duration-300 hover:border-flame/40 hover:bg-white">
                     <span className="text-[10px] font-bold tracking-[0.18em] text-flame">
                       0{index + 1}
@@ -190,34 +189,18 @@ export function Peta() {
                 </Reveal>
               ))}
             </div>
-          </div>
 
-          <Reveal delay={0.1}>
-            <div className="relative">
-              <div className="absolute -inset-3 -z-10 rounded-[2rem] border border-flame/20" />
-              <div className="overflow-hidden rounded-[1.6rem]">
+            <Reveal delay={0.1} className="lg:h-full">
+              <div className="h-full overflow-hidden rounded-[1.6rem] border border-ink/8">
                 <img
                   src={images.location}
                   alt="Gapura Yonif R 323 Buaya Putih Kostrad sebagai patokan menuju RAIDER Gym"
                   loading="lazy"
-                  className="aspect-[4/3] w-full object-cover"
+                  className="aspect-[4/3] w-full object-cover lg:aspect-auto lg:h-full"
                 />
               </div>
-
-              <div className="mt-5 rounded-[1.6rem] border border-ink/8 bg-white p-6">
-                <div className="flex items-center gap-3">
-                  <span className="grid size-9 place-items-center rounded-lg bg-flame/10 text-flame">
-                    <Phone className="size-4" />
-                  </span>
-                  <div>
-                  </div>
-                </div>
-                <p className="mt-4 text-xs leading-relaxed text-muted">
-                  {locationDetails.note}
-                </p>
-              </div>
-            </div>
-          </Reveal>
+            </Reveal>
+          </div>
         </div>
       </section>
 

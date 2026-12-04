@@ -124,13 +124,6 @@ export function Memberships() {
             </Reveal>
           ))}
         </div>
-
-        <Reveal delay={0.1}>
-          <p className="mt-10 text-center text-xs leading-relaxed text-white/60">
-            Harga dapat berubah sewaktu-waktu. Hubungi kami untuk info promo
-            dan ketentuan terbaru.
-          </p>
-        </Reveal>
       </div>
     </section>
   )
